@@ -1,0 +1,260 @@
+# ============================================================
+# Virtual Path MES - 后端服务开发/生产编排
+# 与 docker-compose.yml（基础设施）叠加使用：
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+# 生产再加 -f docker-compose.prod.yml
+# ============================================================
+
+x-common-env: &common-env
+  SPRING_PROFILES_ACTIVE: docker
+  MYSQL_HOST: mysql
+  MYSQL_PORT: 3306
+  MYSQL_USERNAME: root
+  MYSQL_PASSWORD: ${MYSQL_ROOT_PASSWORD:-123455}
+  # 与 application.yml 的 ${REDIS_HOST:localhost} 对应（勿用 SPRING_REDIS_HOST）
+  REDIS_HOST: redis
+  REDIS_PORT: 6379
+  JWT_SECRET: ${JWT_SECRET:-MesDevOnlyJwtSecret-ChangeMe-InProd-2026}
+
+services:
+  influxdb:
+    image: influxdb:2.7-alpine
+    container_name: mes-influxdb
+    restart: always
+    ports:
+      - "8086:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: admin
+      # 注意：InfluxDB 2.x 要求密码长度 8-72 位，默认值过短（6 位）会导致
+      # 容器 setup 失败并反复重启（400 Bad Request: passwords must be between 8 and 72 characters long）
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUXDB_ADMIN_PASSWORD:-mes-influx-123455}
+      DOCKER_INFLUXDB_INIT_ORG: mes
+      DOCKER_INFLUXDB_INIT_BUCKET: mes_metrics
+      # 固定 token，与 mes-dashboard 的 INFLUXDB_TOKEN 保持一致（容器重建后不变）
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUXDB_TOKEN:-mes-dev-only-influx-token-change-me}
+    healthcheck:
+      test: ["CMD-SHELL", "influx ping >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+    networks:
+      - mes-network
+
+  mes-auth:
+    build:
+      context: ./mes-auth
+      dockerfile: Dockerfile
+    container_name: mes-auth
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      <<: *common-env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - mes-network
+
+  mes-gateway:
+    build:
+      context: ./mes-gateway
+      dockerfile: Dockerfile
+    container_name: mes-gateway
+    restart: always
+    ports:
+      - "9090:9090"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      MES_AUTH_URI: http://mes-auth:8081
+      MES_WORKORDER_URI: http://mes-workorder:8082
+      MES_PROCESS_URI: http://mes-process:8083
+      MES_QUALITY_URI: http://mes-quality:8084
+      MES_DASHBOARD_URI: http://mes-dashboard:8085
+      MES_DASHBOARD_WS_URI: ws://mes-dashboard:8085
+      MES_AI_URI: http://mes-ai-service:8087
+      MES_VISION_URI: http://mes-vision-service:8088
+      JWT_SECRET: ${JWT_SECRET:-MesDevOnlyJwtSecret-ChangeMe-InProd-2026}
+    depends_on:
+      mes-auth:
+        condition: service_started
+    networks:
+      - mes-network
+
+  mes-workorder:
+    build:
+      context: ./mes-workorder
+      dockerfile: Dockerfile
+    container_name: mes-workorder
+    restart: always
+    ports:
+      - "8082:8082"
+    environment:
+      <<: *common-env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - mes-network
+
+  mes-process:
+    build:
+      context: ./mes-process
+      dockerfile: Dockerfile
+    container_name: mes-process
+    restart: always
+    ports:
+      - "8083:8083"
+    environment:
+      <<: *common-env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - mes-network
+
+  mes-quality:
+    build:
+      context: ./mes-quality
+      dockerfile: Dockerfile
+    container_name: mes-quality
+    restart: always
+    ports:
+      - "8084:8084"
+    environment:
+      <<: *common-env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - mes-network
+
+  mes-dashboard:
+    build:
+      context: ./mes-dashboard
+      dockerfile: Dockerfile
+    container_name: mes-dashboard
+    restart: always
+    ports:
+      - "8085:8085"
+    environment:
+      <<: *common-env
+      # 与 application.yml 的 ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092} 对应
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      INFLUXDB_URL: http://influxdb:8086
+      INFLUXDB_TOKEN: ${INFLUXDB_TOKEN:-mes-dev-only-influx-token-change-me}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      influxdb:
+        condition: service_healthy
+    networks:
+      - mes-network
+
+  # ---------- Milvus 向量库（知识库 RAG）----------
+  # 单机 standalone：etcd 存元数据、minio 存日志与索引文件。
+  # 国内拉取镜像可用镜像站替换 image（如 docker.m.daocloud.io/milvusdb/milvus:v2.5.4）
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.5
+    container_name: mes-milvus-etcd
+    restart: unless-stopped
+    environment:
+      ETCD_AUTO_COMPACTION_MODE: revision
+      ETCD_AUTO_COMPACTION_RETENTION: "1000"
+      ETCD_QUOTA_BACKEND_BYTES: "4294967296"
+      ETCD_SNAPSHOT_COUNT: "50000"
+    # --data-dir 必须指向挂载卷；旧的手工容器写成宿主机路径 E:/... 导致数据写在容器可写层
+    command: etcd -advertise-client-urls=http://127.0.0.1:2379 -listen-client-urls http://0.0.0.0:2379 --data-dir /etcd
+    volumes:
+      - milvus-etcd-data:/etcd
+    ports:
+      - "2379:2379"
+    healthcheck:
+      test: ["CMD", "etcdctl", "endpoint", "health"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    networks:
+      - mes-network
+
+  minio:
+    # 与本机已有镜像一致（旧版 2023 镜像需重新拉取，国内网络易失败）
+    image: quay.io/minio/minio:RELEASE.2025-06-13T11-33-47Z
+    container_name: mes-milvus-minio
+    restart: unless-stopped
+    environment:
+      # 新版 MinIO 已弃用 MINIO_ACCESS_KEY/SECRET_KEY，只认 ROOT 变量
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    command: minio server /minio_data --console-address ":9001"
+    volumes:
+      - milvus-minio-data:/minio_data
+    ports:
+      - "9000:9000"   # S3 API（Milvus 也走这个）
+      - "9001:9001"   # Web 控制台
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    networks:
+      - mes-network
+
+  milvus:
+    image: milvusdb/milvus:v2.5.4
+    container_name: mes-milvus
+    restart: unless-stopped
+    command: ["milvus", "run", "standalone"]
+    environment:
+      ETCD_ENDPOINTS: etcd:2379
+      MINIO_ADDRESS: minio:9000
+    volumes:
+      - milvus-data:/var/lib/milvus
+    ports:
+      # 对外暴露 gRPC 端口，方便本机直跑 AI 服务时连接
+      - "19530:19530"
+      - "9091:9091"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 30s
+      timeout: 20s
+      retries: 5
+      start_period: 90s
+    depends_on:
+      etcd:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    networks:
+      - mes-network
+
+volumes:
+  influxdb-data:
+  # 三个 Milvus 数据卷沿用旧名（不带 compose 项目前缀），
+  # 这样此前手工 docker run 留下的向量库数据可以直接被接管，无需迁移。
+  milvus-etcd-data:
+    name: milvus-etcd-data
+  milvus-minio-data:
+    name: milvus-minio-data
+  milvus-data:
+    name: milvus-data
+
+networks:
+  mes-network:
+    driver: bridge

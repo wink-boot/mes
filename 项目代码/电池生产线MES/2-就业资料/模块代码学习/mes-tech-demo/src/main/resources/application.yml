@@ -1,0 +1,116 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: mes-tech-demo
+  
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/2025_mes?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  # Redis配置（可选）
+  redis:
+    host: localhost
+    port: 6379
+    password: 123456
+    database: 0
+    timeout: 3000
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+        max-wait: -1ms
+  
+  # RabbitMQ配置（可选）
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+    listener:
+      simple:
+        acknowledge-mode: manual
+        prefetch: 1
+
+# MyBatis-Plus配置
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.mes.demo.**.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# Swagger配置
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operations-sorter: method
+    tags-sorter: alpha
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.mes.demo: DEBUG
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n'
+  file:
+    name: logs/mes-tech-demo.log
+
+# 业务配置
+mes:
+  # 批次追溯分布式同步配置
+  trace:
+    redis-sync-enabled: true      # Redis同步开关（分布式部署时开启）
+    scheduled-sync:
+      enabled: true               # 定时刷新开关
+      incremental-cron: "0 */5 * * * ?"   # 增量刷新（每5分钟）
+      full-cron: "0 0 3 * * ?"            # 全量刷新（凌晨3点）
+    query-fallback:
+      enabled: true               # 查询兜底开关
+      redis-cache-ttl: 3600       # Redis缓存过期时间（秒）
+  
+  # 模块开关（可选功能）
+  module:
+    redis-enabled: true      # Redis缓存开关
+    rabbitmq-enabled: false   # RabbitMQ消息开关
+    device-enabled: true      # 设备采集模块开关
+  
+  # 设备采集配置
+  device:
+    virtual-mode: true        # 虚拟串口模式（无需真实串口）
+    default-baudrate: 115200
+    default-max-retry: 5
+    default-delay: 0.8
+    default-increment: 0.4
+  
+  # FIFO算法权重配置
+  fifo:
+    weight-time: 0.40        # 时间因子权重
+    weight-length: 0.30      # 长度因子权重
+    weight-status: 0.20      # 状态因子权重
+    weight-location: 0.10    # 位置因子权重

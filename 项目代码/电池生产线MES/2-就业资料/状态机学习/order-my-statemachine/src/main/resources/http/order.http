@@ -1,0 +1,40 @@
+### 测试变量定义
+@host = http://localhost:7001/order
+@orderCode = "ORD-20250709-001"
+@productName = "MacBookPro16M3"
+@price = 1999.99
+@remark = "加急订单，请优先处理"
+
+### 1. 创建订单 (对应WAIT_PAYMENT状态)
+POST {{host}}/create
+Content-Type: application/json
+
+{
+  "orderCode": {{orderCode}},
+  "status": 1,
+  "name": {{productName}},
+  "price": {{price}},
+  "remark": {{remark}}
+}
+
+### 2. 查询订单
+GET {{host}}/getById?id=1
+Accept: application/json
+
+### 3. 支付订单 (状态变为WAIT_DELIVER)
+POST {{host}}/pay?id=1
+Content-Type: application/json
+
+### 4. 订单发货 (状态变为WAIT_RECEIVE)
+POST {{host}}/deliver?id=1
+Content-Type: application/json
+
+### 5. 确认收货 (状态变为FINISH)
+POST {{host}}/receive?id=1
+Content-Type: application/json
+
+### 状态码说明：
+# 1-WAIT_PAYMENT(待支付)
+# 2-WAIT_DELIVER(待发货)
+# 3-WAIT_RECEIVE(待收货)
+# 4-FINISH(已完成)

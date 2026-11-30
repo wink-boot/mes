@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Python 服务 (全部)" type="CompoundRunConfigurationType" factoryName="Compound" folderName="Python 服务">
+    <toRun name="AI 服务 (8087)" type="PythonConfigurationType" />
+    <toRun name="视觉服务 (8088)" type="PythonConfigurationType" />
+    <method v="2" />
+  </configuration>
+</component>

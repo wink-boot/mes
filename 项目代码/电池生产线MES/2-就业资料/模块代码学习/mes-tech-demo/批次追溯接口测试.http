@@ -1,0 +1,152 @@
+### ========================================
+### 批次追溯图算法 - HTTP接口测试
+### ========================================
+### 使用说明：
+### 1. 确保项目已启动（端口8080）
+### 2. 按顺序执行测试用例
+### 3. 观察控制台输出的日志
+### ========================================
+
+### 1. 健康检查
+### 作用：检查服务是否正常运行
+GET http://localhost:8080/api/tutorial/batch-trace/health
+Content-Type: application/json
+
+###
+
+### 2. 获取内存统计信息
+### 作用：查看内存图加载了多少数据
+### 预期：nodeCount=14, edgeCount=14
+GET http://localhost:8080/api/tutorial/batch-trace/stats
+Content-Type: application/json
+
+###
+
+### 3. 正向追溯测试（案例1）
+### 场景：正极粉料A001能生产出哪些产品？
+### 预期：A001 → B001 → C001/C002 → D001/D002 → J001/J002 → K001/K002
+GET http://localhost:8080/api/tutorial/batch-trace/forward/A001
+Content-Type: application/json
+
+###
+
+### 4. 正向追溯测试（案例2）
+### 场景：浆料B001能生产出哪些产品？
+### 预期：B001 → C001/C002 → D001/D002 → J001/J002 → K001/K002
+GET http://localhost:8080/api/tutorial/batch-trace/forward/B001
+Content-Type: application/json
+
+###
+
+### 5. 正向追溯测试（案例3）
+### 场景：负极卷料D003能生产出哪些产品？
+### 预期：D003 → J001/J002 → K001/K002（一份原料分给多个产品）
+GET http://localhost:8080/api/tutorial/batch-trace/forward/D003
+Content-Type: application/json
+
+###
+
+### 6. 反向追溯测试（案例1）
+### 场景：成品电芯K001是用哪些原料生产的？
+### 预期：K001 → J001 → D001/D003 → C001/C003 → B001/B002 → A001/A002
+GET http://localhost:8080/api/tutorial/batch-trace/backward/K001
+Content-Type: application/json
+
+###
+
+### 7. 反向追溯测试（案例2）
+### 场景：卷芯J001是用哪些原料生产的？
+### 预期：J001 → D001/D003 → C001/C003 → B001/B002 → A001/A002
+GET http://localhost:8080/api/tutorial/batch-trace/backward/J001
+Content-Type: application/json
+
+###
+
+### 8. 反向追溯测试（案例3）
+### 场景：极片C001是用哪些原料生产的？
+### 预期：C001 → B001 → A001
+GET http://localhost:8080/api/tutorial/batch-trace/backward/C001
+Content-Type: application/json
+
+###
+
+### 9. 获取批次详情
+### 场景：查看批次B001的详细信息
+### 预期：包含父批次[A001]、子批次[C001, C002]
+GET http://localhost:8080/api/tutorial/batch-trace/detail/B001
+Content-Type: application/json
+
+###
+
+### 10. 获取批次详情（多对多关系）
+### 场景：查看批次D003的详细信息
+### 预期：父批次[C003]、子批次[J001, J002]
+GET http://localhost:8080/api/tutorial/batch-trace/detail/D003
+Content-Type: application/json
+
+###
+
+### 11. 测试不存在的批次
+### 场景：查询一个不存在的批次
+### 预期：返回失败信息
+GET http://localhost:8080/api/tutorial/batch-trace/forward/XXX999
+Content-Type: application/json
+
+###
+
+### 12. 重新加载内存图
+### 场景：手动触发内存图重新加载
+### 预期：清空现有数据，重新从数据库加载
+POST http://localhost:8080/api/tutorial/batch-trace/reload
+Content-Type: application/json
+
+###
+
+### ========================================
+### 性能测试
+### ========================================
+
+### 13. 复杂链路追溯（正向）
+### 场景：从最上游原料追溯到最下游成品
+### 观察：查看控制台打印的耗时（应<100ms）
+GET http://localhost:8080/api/tutorial/batch-trace/forward/A001
+Content-Type: application/json
+
+###
+
+### 14. 复杂链路追溯（反向）
+### 场景：从最下游成品追溯到最上游原料
+### 观察：查看控制台打印的耗时（应<100ms）
+GET http://localhost:8080/api/tutorial/batch-trace/backward/K002
+Content-Type: application/json
+
+###
+
+### ========================================
+### 缓存测试（需要开启Redis）
+### ========================================
+### 修改application.yml: mes.module.redis-enabled=true
+
+### 15. 第一次查询（未命中缓存）
+### 观察：控制台无"命中缓存"日志
+GET http://localhost:8080/api/tutorial/batch-trace/forward/A001
+Content-Type: application/json
+
+###
+
+### 16. 第二次查询（命中缓存）
+### 观察：控制台打印"✅ 命中正向追溯缓存: A001"
+GET http://localhost:8080/api/tutorial/batch-trace/forward/A001
+Content-Type: application/json
+
+###
+
+### ========================================
+### 学习建议
+### ========================================
+### 1. 先执行健康检查和统计接口，确认服务正常
+### 2. 依次测试正向和反向追溯，对比结果
+### 3. 观察控制台日志，理解DFS遍历过程
+### 4. 查看内存统计，理解内存占用
+### 5. 开启Redis后测试缓存效果
+### ========================================

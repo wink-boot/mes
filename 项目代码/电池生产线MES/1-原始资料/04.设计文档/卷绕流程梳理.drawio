@@ -1,0 +1,334 @@
+<mxfile host="Electron" modified="2023-08-03T01:13:58.963Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/21.5.1 Chrome/112.0.5615.204 Electron/24.6.0 Safari/537.36" etag="Gw-e68PMmzQqo45m-k4H" version="21.5.1" type="device">
+  <diagram name="第 1 页" id="0tVF2hG-_0fb2SpHcLEL">
+    <mxGraphModel dx="1036" dy="614" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="xzeoH0kWgZZNNBpS34Ij-1" target="xzeoH0kWgZZNNBpS34Ij-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-1" value="开始" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="58" y="93" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="xzeoH0kWgZZNNBpS34Ij-2" target="xzeoH0kWgZZNNBpS34Ij-4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="xzeoH0kWgZZNNBpS34Ij-2" target="xzeoH0kWgZZNNBpS34Ij-6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-2" value="采集DC数据" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="58" y="173" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-4" value="SHUTDOWN(序列异常,数据极端异常exp.缺失站点缺失设备编号)" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="258" y="173" width="190" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="xzeoH0kWgZZNNBpS34Ij-6" target="xzeoH0kWgZZNNBpS34Ij-8" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-6" value="获取工单&lt;br&gt;(按混线模式/非混线模式模式,&lt;br&gt;详情见具体逻辑图)" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="33" y="253" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="xzeoH0kWgZZNNBpS34Ij-8" target="xzeoH0kWgZZNNBpS34Ij-10" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="xzeoH0kWgZZNNBpS34Ij-8" target="xzeoH0kWgZZNNBpS34Ij-26" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-8" value="扫码不良校验" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="28" y="353" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="xzeoH0kWgZZNNBpS34Ij-10" target="xzeoH0kWgZZNNBpS34Ij-13" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-10" value="获取卷绕上一个卷芯的上料批次，覆写DC表" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="278" y="349.25" width="130" height="57.5" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-12" value="Y" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="228" y="353" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="xzeoH0kWgZZNNBpS34Ij-13" target="xzeoH0kWgZZNNBpS34Ij-15" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-13" value="产品参数管控" style="whiteSpace=wrap;html=1;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="458" y="348" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-15" value="PICK" style="whiteSpace=wrap;html=1;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="658" y="348" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-17" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="18" y="423" as="sourcePoint" />
+            <mxPoint x="18" y="323" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-18" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="618" y="325" as="sourcePoint" />
+            <mxPoint x="11.289321881345245" y="325" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-19" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="618" y="420" as="sourcePoint" />
+            <mxPoint x="11.289321881345245" y="422" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-20" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="618" y="421" as="sourcePoint" />
+            <mxPoint x="618" y="321" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-21" value="&lt;b&gt;&lt;font style=&quot;font-size: 27px;&quot;&gt;卷绕接口处理逻辑&lt;/font&gt;&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="240" y="20" width="377" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-22" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="502" y="325" as="sourcePoint" />
+            <mxPoint x="552" y="275" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="xzeoH0kWgZZNNBpS34Ij-26" target="xzeoH0kWgZZNNBpS34Ij-28" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="xzeoH0kWgZZNNBpS34Ij-26" target="xzeoH0kWgZZNNBpS34Ij-30" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-26" value="重码校验" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="28" y="460" width="180" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-28" value="PICK" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="283" y="455" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-33" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="xzeoH0kWgZZNNBpS34Ij-30" target="xzeoH0kWgZZNNBpS34Ij-32" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-30" value="OH数据校验" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="27" y="540" width="182" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-32" value="SHUTDOWN" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="278" y="540" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-34" value="创建流程" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="28" y="640" width="185" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-35" value="SHUTDOWN&lt;br&gt;(exp.工单异常)" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="278" y="640" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-36" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="1" source="xzeoH0kWgZZNNBpS34Ij-34" target="xzeoH0kWgZZNNBpS34Ij-35" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="220" y="660" as="sourcePoint" />
+            <mxPoint x="260" y="610" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="250" y="665" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-37" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" target="xzeoH0kWgZZNNBpS34Ij-34" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="120" y="600" as="sourcePoint" />
+            <mxPoint x="170" y="550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-38" value="扣料" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="31" y="805" width="179" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-40" value="SHUTDOWN" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="278" y="810" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-43" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="212" y="832" as="sourcePoint" />
+            <mxPoint x="277" y="832" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="249" y="832" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-44" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" target="xzeoH0kWgZZNNBpS34Ij-45" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="120" y="855" as="sourcePoint" />
+            <mxPoint x="120" y="915" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-45" value="产品参数管控" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="31" y="895" width="177" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-46" value="覆写DC_RESULT，执行PICK" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="278" y="895" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-47" value="" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="209" y="915" as="sourcePoint" />
+            <mxPoint x="280" y="915" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="246" y="915" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-48" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="120" y="935" as="sourcePoint" />
+            <mxPoint x="120" y="975" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-50" value="总结果" style="rhombus;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="64.5" y="975" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-51" value="不良品登记" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="278" y="1010" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-52" value="" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" target="xzeoH0kWgZZNNBpS34Ij-51" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="176" y="1029" as="sourcePoint" />
+            <mxPoint x="247" y="1029" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="213" y="1029" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-53" value="过站" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="50.5" y="1125" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-54" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="120" y="1085" as="sourcePoint" />
+            <mxPoint x="120" y="1125" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-55" value="结束" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="50.5" y="1311" width="139.5" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-56" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" target="TeLVzaQVBLg6wOGntTpL-1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="118" y="1166" as="sourcePoint" />
+            <mxPoint x="118" y="1206" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-57" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="xzeoH0kWgZZNNBpS34Ij-51" target="TeLVzaQVBLg6wOGntTpL-1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="-100" y="1235" as="sourcePoint" />
+            <mxPoint x="-50" y="1185" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-59" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="20" y="1190" as="sourcePoint" />
+            <mxPoint x="20" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-60" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="20" y="520" as="sourcePoint" />
+            <mxPoint x="480" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-61" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="18" y="1190" as="sourcePoint" />
+            <mxPoint x="478" y="1190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-62" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="480" y="1190" as="sourcePoint" />
+            <mxPoint x="480" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-63" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="480" y="837" as="sourcePoint" />
+            <mxPoint x="620" y="837" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-64" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;并行执行，异常统一返回&lt;/font&gt;&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="640" y="825" width="150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-65" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;并行执行，异常统一返回&lt;/font&gt;&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="560" y="253" width="150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-67" value="&lt;b&gt;&lt;font style=&quot;font-size: 27px;&quot;&gt;卷绕工单获取逻辑&lt;/font&gt;&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="241" y="1351" width="377" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-69" value="模式" style="rhombus;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="1422" width="120" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-70" value="查询正极片父MO" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="250" y="1457" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-71" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" target="xzeoH0kWgZZNNBpS34Ij-70" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="160" y="1482" as="sourcePoint" />
+            <mxPoint x="210" y="1432" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-72" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(251, 251, 251); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;非混线模式&lt;/span&gt;" style="text;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="168" y="1457" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-74" value="校验正极片与机台&lt;br&gt;是否同线别" style="rhombus;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="45" y="1582" width="115" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-75" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" target="xzeoH0kWgZZNNBpS34Ij-74" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="100" y="1542" as="sourcePoint" />
+            <mxPoint x="150" y="1492" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-76" value="混线模式" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="104.5" y="1542" width="70" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-78" value="查询正极片父MO" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="252" y="1613" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-79" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" target="xzeoH0kWgZZNNBpS34Ij-78" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="162" y="1638" as="sourcePoint" />
+            <mxPoint x="212" y="1588" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-80" value="&lt;div style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;是&lt;/span&gt;&lt;/div&gt;" style="text;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="170" y="1613" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-81" value="取设备上的工单" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="1742" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-82" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" target="xzeoH0kWgZZNNBpS34Ij-81" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="100" y="1692" as="sourcePoint" />
+            <mxPoint x="150" y="1642" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xzeoH0kWgZZNNBpS34Ij-83" value="否" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="90" y="1702" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c89tFKIebX0XxBEy2Qii-1" value="短路自动打marking" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="33" y="720" width="177" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c89tFKIebX0XxBEy2Qii-2" value="" style="endArrow=classic;html=1;rounded=0;" parent="1" target="c89tFKIebX0XxBEy2Qii-1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="120" y="690" as="sourcePoint" />
+            <mxPoint x="170" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c89tFKIebX0XxBEy2Qii-3" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" target="xzeoH0kWgZZNNBpS34Ij-38" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="120" y="770" as="sourcePoint" />
+            <mxPoint x="170" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yUuvBhaEXKujyAdCCEqE-2" value="混线模式开关取决于机台对应的生产线上的是否允许混线字段" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=15;" parent="1" vertex="1">
+          <mxGeometry x="390" y="1422" width="450" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="TeLVzaQVBLg6wOGntTpL-1" value="统计正常投入数量" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1220" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="TeLVzaQVBLg6wOGntTpL-2" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" target="xzeoH0kWgZZNNBpS34Ij-55">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="120" y="1280" as="sourcePoint" />
+            <mxPoint x="170" y="1230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

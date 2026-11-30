@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>卷料先进先出加权算法 - 动态演示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .scenario {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .scenario h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .scenario p {
+            color: #856404;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .highlight {
+            background: #fff59d;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+            color: #e65100;
+        }
+
+        .control-panel {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .control-panel h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .input-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-item label {
+            font-weight: bold;
+            color: #495057;
+            font-size: 14px;
+        }
+
+        .input-item input,
+        .input-item select {
+            padding: 10px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 14px;
+            min-width: 150px;
+        }
+
+        .input-item input:focus,
+        .input-item select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .coil-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .coil-card {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coil-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transition: transform 0.5s ease;
+        }
+
+        .coil-card.calculating::before {
+            transform: scaleX(1);
+        }
+
+        .coil-card.top1 {
+            border-color: #FFD700;
+            background: linear-gradient(135deg, #FFF9E6 0%, #FFECB3 100%);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+            transform: scale(1.05);
+        }
+
+        .coil-card.top2 {
+            border-color: #C0C0C0;
+            background: linear-gradient(135deg, #F5F5F5 0%, #E0E0E0 100%);
+            box-shadow: 0 6px 15px rgba(192, 192, 192, 0.3);
+        }
+
+        .coil-card.top3 {
+            border-color: #CD7F32;
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+            box-shadow: 0 6px 15px rgba(205, 127, 50, 0.3);
+        }
+
+        .coil-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .coil-no {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .rank-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .rank-1 {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+        }
+
+        .rank-2 {
+            background: linear-gradient(135deg, #C0C0C0, #A9A9A9);
+        }
+
+        .rank-3 {
+            background: linear-gradient(135deg, #CD7F32, #8B4513);
+        }
+
+        .coil-info {
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #495057;
+            line-height: 1.8;
+        }
+
+        .coil-info div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .score-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed #dee2e6;
+        }
+
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .score-label {
+            font-size: 13px;
+            color: #6c757d;
+        }
+
+        .score-bar-container {
+            flex: 1;
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0 10px;
+            position: relative;
+        }
+
+        .score-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 5px;
+        }
+
+        .score-value {
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .total-score {
+            margin-top: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+        }
+
+        .total-score-value {
+            font-size: 32px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .reason {
+            margin-top: 10px;
+            padding: 10px;
+            background: #e7f3ff;
+            border-left: 3px solid #2196F3;
+            border-radius: 5px;
+            font-size: 13px;
+            color: #1976D2;
+            line-height: 1.6;
+        }
+
+        .weight-panel {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .weight-panel h4 {
+            color: #1976D2;
+            margin-bottom: 15px;
+        }
+
+        .weight-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .weight-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .weight-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            background: white;
+        }
+
+        .weight-text {
+            flex: 1;
+        }
+
+        .weight-text .label {
+            font-size: 14px;
+            color: #424242;
+        }
+
+        .weight-text .value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1976D2;
+        }
+
+        .explain {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+
+        .explain h4 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .explain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .explain-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .explain-item h5 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .explain-item p {
+            color: #6c757d;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .calculating {
+            animation: pulse 1s ease-in-out;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, .3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 卷料先进先出加权算法 - 动态演示</h1>
+            <p>四因子加权评分，智能推荐Top3卷料</p>
+        </div>
+
+        <div class="content">
+            <!-- 业务场景 -->
+            <div class="scenario">
+                <h3>📖 业务场景：卷绕机需要领料</h3>
+                <p>
+                    <strong>问题：</strong>库里有200卷正极片，<span class="highlight">先用哪一卷？</span><br>
+                    <strong>传统FIFO：</strong>只按入库时间排序，太死板！不考虑长度、状态、库位<br>
+                    <strong>加权FIFO：</strong>综合考虑4个因子，智能推荐最优的3卷<br>
+                    <strong>效果：</strong>库存周转率从12天降到8天，MK报废率从5%降到2%
+                </p>
+            </div>
+
+            <!-- 权重说明 -->
+            <div class="weight-panel">
+                <h4>⚖️ 四因子权重配置</h4>
+                <div class="weight-items">
+                    <div class="weight-item">
+                        <div class="weight-icon">⏰</div>
+                        <div class="weight-text">
+                            <div class="label">时间因子</div>
+                            <div class="value">40%</div>
+                        </div>
+                    </div>
+                    <div class="weight-item">
+                        <div class="weight-icon">📏</div>
+                        <div class="weight-text">
+                            <div class="label">长度因子</div>
+                            <div class="value">30%</div>
+                        </div>
+                    </div>
+                    <div class="weight-item">
+                        <div class="weight-icon">🔄</div>
+                        <div class="weight-text">
+                            <div class="label">状态因子</div>
+                            <div class="value">20%</div>
+                        </div>
+                    </div>
+                    <div class="weight-item">
+                        <div class="weight-icon">📍</div>
+                        <div class="weight-text">
+                            <div class="label">位置因子</div>
+                            <div class="value">10%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 控制面板 -->
+            <div class="control-panel">
+                <h3>🎮 设置需求参数</h3>
+                <div class="input-group">
+                    <div class="input-item">
+                        <label>需求长度（米）</label>
+                        <input type="number" id="requiredLength" value="1000" min="500" max="2000" step="100">
+                    </div>
+                    <div class="input-item">
+                        <label>机台位置</label>
+                        <select id="machineLocation">
+                            <option value="A-1">A区-第1排</option>
+                            <option value="A-2">A区-第2排</option>
+                            <option value="B-1">B区-第1排</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" onclick="startRecommend()">
+                        🚀 开始智能推荐
+                    </button>
+                </div>
+            </div>
+
+            <!-- 卷料列表 -->
+            <div id="coil-list" class="coil-list"></div>
+
+            <!-- 算法讲解 -->
+            <div class="explain">
+                <h4>💡 算法原理讲解（小白版）</h4>
+                <div class="explain-grid">
+                    <div class="explain-item">
+                        <h5>⏰ 时间因子（40%）</h5>
+                        <p>
+                            库存天数越长，分数越高<br>
+                            0-3天：60分（还很新）<br>
+                            4-7天：80分（正常）<br>
+                            8-10天：90分（快到期）<br>
+                            11天+：100分（必须尽快用）
+                        </p>
+                    </div>
+                    <div class="explain-item">
+                        <h5>📏 长度因子（30%）</h5>
+                        <p>
+                            长度越接近需求，分数越高<br>
+                            刚刚好（差值≤200米）：100分<br>
+                            稍多（差值200-500米）：90分<br>
+                            太多（差值>1000米）：70分<br>
+                            不够：按比例降分
+                        </p>
+                    </div>
+                    <div class="explain-item">
+                        <h5>🔄 状态因子（20%）</h5>
+                        <p>
+                            正常：100分<br>
+                            解冻：90分（刚解冻，优先用）<br>
+                            新入库：80分<br>
+                            冻结/MK：0分（不可用）
+                        </p>
+                    </div>
+                    <div class="explain-item">
+                        <h5>📍 位置因子（10%）</h5>
+                        <p>
+                            同区同排：100分（最近）<br>
+                            同区不同排：90分<br>
+                            不同区：80分（较远）<br>
+                            就近原则，减少搬运
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            MES技术亮点演示项目 | 卷料先进先出加权算法可视化 | 面向小白的教学演示
+        </div>
+    </div>
+
+    <script>
+        // 模拟卷料数据
+        const coilData = [
+            { no: 'C20240101', length: 1200, inboundDays: 12, status: '正常', location: 'A-1-1-01' },
+            { no: 'C20240102', length: 980, inboundDays: 3, status: '正常', location: 'A-1-1-02' },
+            { no: 'C20240103', length: 1500, inboundDays: 15, status: '正常', location: 'A-2-2-01' },
+            { no: 'C20240104', length: 850, inboundDays: 8, status: '解冻', location: 'A-1-2-02' },
+            { no: 'C20240105', length: 1100, inboundDays: 5, status: '正常', location: 'B-1-1-01' },
+            { no: 'C20240106', length: 750, inboundDays: 10, status: '正常', location: 'A-1-1-03' },
+            { no: 'C20240107', length: 1350, inboundDays: 2, status: '新入库', location: 'A-2-1-01' },
+            { no: 'C20240108', length: 1050, inboundDays: 9, status: '正常', location: 'A-1-2-01' }
+        ];
+
+        // 计算时间因子分数
+        function calculateTimeScore(days) {
+            if (days <= 3) return 60;
+            if (days <= 7) return 80;
+            if (days <= 10) return 90;
+            return 100;
+        }
+
+        // 计算长度因子分数
+        function calculateLengthScore(coilLength, requiredLength) {
+            if (coilLength >= requiredLength) {
+                const diff = coilLength - requiredLength;
+                if (diff <= 200) return 100;
+                if (diff <= 500) return 90;
+                if (diff <= 1000) return 80;
+                return 70;
+            } else {
+                return (coilLength / requiredLength) * 60;
+            }
+        }
+
+        // 计算状态因子分数
+        function calculateStatusScore(status) {
+            switch (status) {
+                case '正常': return 100;
+                case '解冻': return 90;
+                case '新入库': return 80;
+                default: return 70;
+            }
+        }
+
+        // 计算位置因子分数
+        function calculateLocationScore(coilLocation, machineLocation) {
+            const coilParts = coilLocation.split('-');
+            const machineParts = machineLocation.split('-');
+
+            const coilZone = coilParts[0];
+            const coilRow = coilParts[1];
+            const machineZone = machineParts[0];
+            const machineRow = machineParts[1];
+
+            if (coilZone === machineZone) {
+                if (coilRow === machineRow) {
+                    return 100; // 同区同排
+                } else {
+                    return 90;  // 同区不同排
+                }
+            } else {
+                return 80;  // 不同区
+            }
+        }
+
+        // 生成推荐理由
+        function generateReason(scores) {
+            const reasons = [];
+            if (scores.time >= 90) {
+                reasons.push('库存时间较长，建议优先使用');
+            }
+            if (scores.length >= 90) {
+                reasons.push('长度匹配度高');
+            }
+            if (scores.status === 90) {
+                reasons.push('刚解冻，需尽快消化');
+            }
+            if (scores.location === 100) {
+                reasons.push('库位距离近，搬运方便');
+            }
+            return reasons.length > 0 ? reasons.join('；') + '。' : '综合评分最优。';
+        }
+
+        // 渲染卷料卡片
+        function renderCoilCard(coil, index, totalScore, scores, rank) {
+            const rankClass = rank === 1 ? 'top1' : rank === 2 ? 'top2' : rank === 3 ? 'top3' : '';
+            const rankBadge = rank <= 3 ?
+                `<span class="rank-badge rank-${rank}">🏆 推荐Top${rank}</span>` : '';
+
+            return `
+                <div class="coil-card ${rankClass}" id="coil-${index}">
+                    <div class="coil-header">
+                        <div class="coil-no">${coil.no}</div>
+                        ${rankBadge}
+                    </div>
+                    <div class="coil-info">
+                        <div><span>长度：</span><strong>${coil.length}米</strong></div>
+                        <div><span>库存天数：</span><strong>${coil.inboundDays}天</strong></div>
+                        <div><span>状态：</span><strong>${coil.status}</strong></div>
+                        <div><span>库位：</span><strong>${coil.location}</strong></div>
+                    </div>
+                    <div class="score-section">
+                        <div class="score-item">
+                            <span class="score-label">⏰ 时间</span>
+                            <div class="score-bar-container">
+                                <div class="score-bar" style="width: ${scores.time}%">
+                                    <span class="score-value">${scores.time}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">📏 长度</span>
+                            <div class="score-bar-container">
+                                <div class="score-bar" style="width: ${scores.length}%">
+                                    <span class="score-value">${scores.length.toFixed(1)}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">🔄 状态</span>
+                            <div class="score-bar-container">
+                                <div class="score-bar" style="width: ${scores.status}%">
+                                    <span class="score-value">${scores.status}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">📍 位置</span>
+                            <div class="score-bar-container">
+                                <div class="score-bar" style="width: ${scores.location}%">
+                                    <span class="score-value">${scores.location}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="total-score">
+                        <div>综合评分</div>
+                        <div class="total-score-value">${totalScore.toFixed(1)}</div>
+                    </div>
+                    ${rank <= 3 ? `<div class="reason">💡 ${generateReason(scores)}</div>` : ''}
+                </div>
+            `;
+        }
+
+        // 开始推荐
+        async function startRecommend() {
+            const requiredLength = parseFloat(document.getElementById('requiredLength').value);
+            const machineLocation = document.getElementById('machineLocation').value;
+
+            // 清空列表
+            const coilList = document.getElementById('coil-list');
+            coilList.innerHTML = '';
+
+            // 计算每个卷料的评分
+            const results = coilData.map((coil, index) => {
+                const timeScore = calculateTimeScore(coil.inboundDays);
+                const lengthScore = calculateLengthScore(coil.length, requiredLength);
+                const statusScore = calculateStatusScore(coil.status);
+                const locationScore = calculateLocationScore(coil.location, machineLocation);
+
+                const totalScore =
+                    timeScore * 0.40 +
+                    lengthScore * 0.30 +
+                    statusScore * 0.20 +
+                    locationScore * 0.10;
+
+                return {
+                    coil,
+                    index,
+                    totalScore,
+                    scores: {
+                        time: timeScore,
+                        length: lengthScore,
+                        status: statusScore,
+                        location: locationScore
+                    }
+                };
+            });
+
+            // 按总分降序排序
+            results.sort((a, b) => b.totalScore - a.totalScore);
+
+            // 逐个渲染卡片（带动画）
+            for (let i = 0; i < results.length; i++) {
+                const result = results[i];
+                const rank = i + 1;
+
+                // 添加卡片
+                const cardHtml = renderCoilCard(
+                    result.coil,
+                    result.index,
+                    result.totalScore,
+                    result.scores,
+                    rank
+                );
+                coilList.innerHTML += cardHtml;
+
+                // 添加计算动画
+                await sleep(200);
+                const card = document.getElementById(`coil-${result.index}`);
+                card.classList.add('calculating');
+
+                await sleep(300);
+                card.classList.remove('calculating');
+            }
+
+            // 滚动到Top1
+            await sleep(500);
+            const top1Card = coilList.querySelector('.top1');
+            if (top1Card) {
+                top1Card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // 延时函数
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // 初始化
+        window.onload = function () {
+            startRecommend();
+        };
+    </script>
+</body>
+
+</html>

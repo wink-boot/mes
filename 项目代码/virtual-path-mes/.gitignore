@@ -1,0 +1,109 @@
+# ========================================
+# Virtual Path MES - Git Ignore Configuration
+# Project: Virtual Path Manufacturing Execution System
+# ========================================
+
+# ==================== Maven ====================
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# ==================== IDE ====================
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# ==================== OS ====================
+.DS_Store
+Thumbs.db
+
+# ==================== Log ====================
+logs/
+*.log
+
+# ==================== Temp ====================
+tmp/
+temp/
+*.tmp
+
+# ==================== Build ====================
+dist/
+build/
+out/
+
+# ==================== Node.js ====================
+node_modules/
+npm-debug.log*
+yarn-error.log
+yarn.lock
+# package-lock.json should be committed for reproducible builds
+
+# ==================== Environment ====================
+.env.local
+.env.*.local
+.env
+!.env.example
+
+# ==================== Test ====================
+coverage/
+.nyc_output/
+vitest.config.*.tmp
+*.log
+
+# ==================== Gradle ====================
+.gradle/
+
+# ==================== Spring Boot ====================
+*.pid
+
+# ==================== Keys & Certificates ====================
+*.pem
+*.key
+*.crt
+
+# ==================== Docker ====================
+docker-compose.local.yml
+
+# ==================== MES Specific ====================
+*.original
+
+# ==================== Python ====================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.vs/
+
+# ==================== 视觉模型仓库（训练产物，不入库）====================
+data/
+mes-vision-service/data/
+
+# ==================== .NET ====================
+bin/
+obj/
+.vs/
+
+# ==================== AI Models (binary) ====================
+*.onnx
+
+# ==================== Legacy ====================
+scripts/*
+!scripts/README.md
+!scripts/*.sh
+!scripts/ci-smoke.sh
+mqtt-broker.js
+*.exe
+*.pdb
+*.runtimeconfig.json
+*.deps.json
+# Local dev artifacts
+var/
+
+# ==================== OpenChamber ====================
+.openchamber/

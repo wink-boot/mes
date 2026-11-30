@@ -1,0 +1,391 @@
+<mxfile host="Electron" modified="2023-10-19T06:53:11.770Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/21.6.1 Chrome/112.0.5615.204 Electron/24.6.1 Safari/537.36" etag="m5Oo45d-RKzjBg4_5agg" version="21.6.1" type="device">
+  <diagram name="Page-1" id="c7558073-3199-34d8-9f00-42111426c3f3">
+    <mxGraphModel dx="1687" dy="993" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="4" value="mes预制箱唛号码（按班次）" style="whiteSpace=wrap;align=center;verticalAlign=middle;fontStyle=1;strokeWidth=3;fillColor=#FFFFCC" parent="1" vertex="1">
+          <mxGeometry x="387" y="10" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-96" value="栏位底层放置箱唛时" style="whiteSpace=wrap;align=center;verticalAlign=middle;fontStyle=1;strokeWidth=3;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="267" y="140" width="20" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-98" value="员工扫码底层箱唛号与栏位&#xa;绑定，先入卡板再绑定" style="whiteSpace=wrap;align=center;verticalAlign=middle;fontStyle=1;strokeWidth=3;fillColor=#FFFFCC" vertex="1" parent="1">
+          <mxGeometry x="307" y="191" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-99" value="员工入料&#xa;扫码箱唛号与层级标号&#xa;绑定" style="whiteSpace=wrap;align=center;verticalAlign=middle;fontStyle=1;strokeWidth=3;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="627" y="140" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-101" value="时序图" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" vertex="1" parent="1">
+          <mxGeometry width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-102" value="机械手获取层级上的&#xa;卡板时，根据入料记忆获取&#xa;箱唛号" style="whiteSpace=wrap;align=center;verticalAlign=middle;fontStyle=1;strokeWidth=3;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="627" y="250" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-107" value="机械手自动取泡沫棉时" style="whiteSpace=wrap;align=center;verticalAlign=middle;fontStyle=1;strokeWidth=3;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="587" y="140" width="20" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-108" value="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="207" y="210" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-109" value="2" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="537" y="210" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-111" value="" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="4">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="627" y="390" as="sourcePoint" />
+            <mxPoint x="507" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-112" value="" style="swimlane;startSize=0;" vertex="1" parent="1">
+          <mxGeometry x="187" y="120" width="660" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-113" value="" style="swimlane;startSize=0;dashed=1;dashPattern=12 12;" vertex="1" parent="1">
+          <mxGeometry x="187" y="380" width="660" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-103" value="向mes再次申请校验箱唛号合法性" style="whiteSpace=wrap;align=center;verticalAlign=middle;fontStyle=1;strokeWidth=3;fillColor=#f8cecc;strokeColor=#b85450;dashed=1;dashPattern=12 12;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-113">
+          <mxGeometry x="190" y="30" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-114" value="" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="506.5" y="330" as="sourcePoint" />
+            <mxPoint x="506.5" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-116" value="" style="swimlane;startSize=0;" vertex="1" parent="1">
+          <mxGeometry x="187" y="700" width="660" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-117" value="每个箱唛装满时，报送mes做关箱动作，接受mes整体逻辑校验。" style="whiteSpace=wrap;align=center;verticalAlign=middle;fontStyle=1;strokeWidth=3;fillColor=#FFFFCC" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-116">
+          <mxGeometry x="190" y="30" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-118" value="" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="506.5" y="650" as="sourcePoint" />
+            <mxPoint x="506.5" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-122" value="" style="swimlane;startSize=0;" vertex="1" parent="1">
+          <mxGeometry x="187" y="860" width="660" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-123" value="整个栈板装完时出料时，将对应栏位、栈板上所有箱唛号、及所有电芯一次性送报至mes做整体逻辑校验。且mes自动列印栈板标签。" style="whiteSpace=wrap;align=center;verticalAlign=middle;fontStyle=1;strokeWidth=3;fillColor=#FFFFCC" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-122">
+          <mxGeometry x="190" y="22" width="240" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-124" value="" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="506.5" y="810" as="sourcePoint" />
+            <mxPoint x="506.5" y="860" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-125" value="1、设备可以设置箱唛规格数量" style="whiteSpace=wrap;align=left;verticalAlign=middle;fontStyle=1;strokeWidth=3;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="627" y="730" width="490" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-127" value="绑定板展示" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;strokeColor=#82b366;fontSize=16;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="187" y="1480" width="400" height="208" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-128" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=#6c8ebf;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=#dae8fc;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-127">
+          <mxGeometry y="30" width="400" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-129" value="A-A1" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=#6c8ebf;overflow=hidden;fillColor=#dae8fc;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-128">
+          <mxGeometry width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-130" value="A-A2" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-128">
+          <mxGeometry x="133" width="134" height="36" as="geometry">
+            <mxRectangle width="134" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-131" value="A-A3" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-128">
+          <mxGeometry x="267" width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-132" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-127">
+          <mxGeometry y="66" width="400" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-133" value="BOX1/50" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-132">
+          <mxGeometry width="133" height="34" as="geometry">
+            <mxRectangle width="133" height="34" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-134" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-132">
+          <mxGeometry x="133" width="134" height="34" as="geometry">
+            <mxRectangle width="134" height="34" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-135" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-132">
+          <mxGeometry x="267" width="133" height="34" as="geometry">
+            <mxRectangle width="133" height="34" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-136" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-127">
+          <mxGeometry y="100" width="400" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-137" value="BOX2/50" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-136">
+          <mxGeometry width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-138" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-136">
+          <mxGeometry x="133" width="134" height="36" as="geometry">
+            <mxRectangle width="134" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-139" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-136">
+          <mxGeometry x="267" width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-140" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-127">
+          <mxGeometry y="136" width="400" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-141" value="BOX3/50" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-140">
+          <mxGeometry width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-142" value="BOX6/20" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-140">
+          <mxGeometry x="133" width="134" height="36" as="geometry">
+            <mxRectangle width="134" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-143" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-140">
+          <mxGeometry x="267" width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-148" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-127">
+          <mxGeometry y="172" width="400" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-149" value="BOX4/50" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-148">
+          <mxGeometry width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-150" value="BOX5/50" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-148">
+          <mxGeometry x="133" width="134" height="36" as="geometry">
+            <mxRectangle width="134" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-151" value="BOX7/50" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-148">
+          <mxGeometry x="267" width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-157" value="泡沫棉出入料记忆板展示" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;strokeColor=#b85450;fontSize=16;fillColor=#f8cecc;" vertex="1" parent="1">
+          <mxGeometry x="187" y="1240" width="400" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-158" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-157">
+          <mxGeometry y="30" width="400" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-159" value="5" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-158">
+          <mxGeometry width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-160" value="BOX9" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-158">
+          <mxGeometry x="133" width="134" height="36" as="geometry">
+            <mxRectangle width="134" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-161" value="操作" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-158">
+          <mxGeometry x="267" width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-162" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-157">
+          <mxGeometry y="66" width="400" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-163" value="4" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-162">
+          <mxGeometry width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-164" value="BOX8" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-162">
+          <mxGeometry x="133" width="134" height="36" as="geometry">
+            <mxRectangle width="134" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-165" value="操作" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-162">
+          <mxGeometry x="267" width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-166" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-157">
+          <mxGeometry y="102" width="400" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-167" value="3" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-166">
+          <mxGeometry width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-168" value="BOX7" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-166">
+          <mxGeometry x="133" width="134" height="36" as="geometry">
+            <mxRectangle width="134" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-169" value="操作" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-166">
+          <mxGeometry x="267" width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-170" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-157">
+          <mxGeometry y="138" width="400" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-171" value="2" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-170">
+          <mxGeometry width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-172" value="BOX6" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-170">
+          <mxGeometry x="133" width="134" height="36" as="geometry">
+            <mxRectangle width="134" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-173" value="操作" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-170">
+          <mxGeometry x="267" width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-174" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-157">
+          <mxGeometry y="174" width="400" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-175" value="1" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-174">
+          <mxGeometry width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-176" value="BOX5" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-174">
+          <mxGeometry x="133" width="134" height="36" as="geometry">
+            <mxRectangle width="134" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-177" value="操作" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-174">
+          <mxGeometry x="267" width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-178" value="" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;strokeColor=#82b366;fontSize=16;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="587" y="1480" width="400" height="208" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-179" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-178">
+          <mxGeometry y="30" width="400" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-180" value="A-A4" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=#6c8ebf;overflow=hidden;fillColor=#dae8fc;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-179">
+          <mxGeometry width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-181" value="A-A5" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=#6c8ebf;overflow=hidden;fillColor=#dae8fc;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-179">
+          <mxGeometry x="133" width="134" height="36" as="geometry">
+            <mxRectangle width="134" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-182" value="A-A6" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=#6c8ebf;overflow=hidden;fillColor=#dae8fc;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-179">
+          <mxGeometry x="267" width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-183" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-178">
+          <mxGeometry y="66" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-184" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-183">
+          <mxGeometry width="133" height="35" as="geometry">
+            <mxRectangle width="133" height="35" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-185" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-183">
+          <mxGeometry x="133" width="134" height="35" as="geometry">
+            <mxRectangle width="134" height="35" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-186" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-183">
+          <mxGeometry x="267" width="133" height="35" as="geometry">
+            <mxRectangle width="133" height="35" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-187" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-178">
+          <mxGeometry y="101" width="400" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-188" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-187">
+          <mxGeometry width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-189" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-187">
+          <mxGeometry x="133" width="134" height="36" as="geometry">
+            <mxRectangle width="134" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-190" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-187">
+          <mxGeometry x="267" width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-191" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-178">
+          <mxGeometry y="137" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-192" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-191">
+          <mxGeometry width="133" height="35" as="geometry">
+            <mxRectangle width="133" height="35" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-193" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-191">
+          <mxGeometry x="133" width="134" height="35" as="geometry">
+            <mxRectangle width="134" height="35" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-194" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-191">
+          <mxGeometry x="267" width="133" height="35" as="geometry">
+            <mxRectangle width="133" height="35" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-195" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-178">
+          <mxGeometry y="172" width="400" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-196" value="BOX4/10" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-195">
+          <mxGeometry width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-197" value="BOX5/5" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-195">
+          <mxGeometry x="133" width="134" height="36" as="geometry">
+            <mxRectangle width="134" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-198" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=16;" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-195">
+          <mxGeometry x="267" width="133" height="36" as="geometry">
+            <mxRectangle width="133" height="36" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-199" value="1、设备升级记忆软件模块，能识别到电芯码；&#xa;2、考虑极端情况，人为取走电芯需要在设备侧执行删除记忆位数据（主要是放呆控制）；&#xa;3、关注mes控制停机后的响应步骤及安全内容" style="whiteSpace=wrap;align=left;verticalAlign=middle;fontStyle=1;strokeWidth=3;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="627" y="570" width="490" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-200" value="" style="swimlane;startSize=0;" vertex="1" parent="1">
+          <mxGeometry x="187" y="540" width="660" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-201" value="设备每次抓取5PCS电芯时，都需要将档位、栏位、箱唛号上报mes" style="whiteSpace=wrap;align=center;verticalAlign=middle;fontStyle=1;strokeWidth=3;fillColor=#FFFFCC" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-200">
+          <mxGeometry x="190" y="30" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-202" value="" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="506.5" y="490" as="sourcePoint" />
+            <mxPoint x="506.5" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-206" value="" style="swimlane;startSize=0;" vertex="1" parent="1">
+          <mxGeometry x="187" y="1020" width="660" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-207" value="OQC数据质检策略重点&#xa;1、抽检箱唛与电芯实物一致性；&#xa;2、抽检电芯档位是否混装；&#xa;3、抽检箱唛档位是否混装；" style="whiteSpace=wrap;align=center;verticalAlign=middle;fontStyle=1;strokeWidth=3;fillColor=#FFFFCC" vertex="1" parent="mvW2pzPgmAwn40ZOfb-6-206">
+          <mxGeometry x="190" y="22" width="240" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="mvW2pzPgmAwn40ZOfb-6-208" value="" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="506.5" y="970" as="sourcePoint" />
+            <mxPoint x="506.5" y="1020" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

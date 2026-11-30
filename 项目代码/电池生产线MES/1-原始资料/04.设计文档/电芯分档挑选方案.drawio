@@ -1,0 +1,196 @@
+<mxfile host="Electron" modified="2023-09-05T09:03:02.727Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/21.5.1 Chrome/112.0.5615.204 Electron/24.6.0 Safari/537.36" etag="BE4X8lTBHyEwwZfyXt8g" version="21.5.1" type="device" pages="3">
+  <diagram name="分档挑选API" id="uz-qvSbg5C1hBa8bDimw">
+    <mxGraphModel dx="1863" dy="614" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-1" value="&lt;font style=&quot;font-size: 21px;&quot;&gt;&lt;b&gt;分档挑选API&lt;/b&gt;&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-3" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1;rounded=0;exitX=0;exitY=1;exitDx=0;exitDy=0;" parent="1" source="okvAMqC_dtxd-AKQYVRe-1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="370" y="250" as="sourcePoint" />
+            <mxPoint x="830" y="40" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-4" value="getSfcLevel 获取档位API" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=18;" parent="1" vertex="1">
+          <mxGeometry y="40" width="220" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="okvAMqC_dtxd-AKQYVRe-5" target="okvAMqC_dtxd-AKQYVRe-6" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="140" />
+              <mxPoint x="160" y="140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="okvAMqC_dtxd-AKQYVRe-5" target="okvAMqC_dtxd-AKQYVRe-7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="okvAMqC_dtxd-AKQYVRe-5" target="okvAMqC_dtxd-AKQYVRe-10" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="140" />
+              <mxPoint x="600" y="140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-5" value="输入 站点、操作员、条码、设备编号、分档方案、是否预分级" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="211.25" y="80" width="337.5" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" parent="1" source="okvAMqC_dtxd-AKQYVRe-6" target="okvAMqC_dtxd-AKQYVRe-13" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="260" as="sourcePoint" />
+            <mxPoint x="280" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-6" value="获取电性能档位&lt;br&gt;（预分级不包含包膜厚度）" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="80" y="180" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="okvAMqC_dtxd-AKQYVRe-7" target="okvAMqC_dtxd-AKQYVRe-13" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-7" value="获取MK等级&lt;br&gt;(C&amp;gt;B&amp;gt;待判定&amp;gt;A)" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="320" y="180" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="okvAMqC_dtxd-AKQYVRe-10" target="okvAMqC_dtxd-AKQYVRe-13" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="400" as="targetPoint" />
+            <mxPoint x="650" y="300" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-10" value="获取外观等级&lt;br&gt;（如无外观MK即为A级）" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="520" y="180" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="okvAMqC_dtxd-AKQYVRe-13" target="okvAMqC_dtxd-AKQYVRe-18" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;" parent="1" source="okvAMqC_dtxd-AKQYVRe-13" target="okvAMqC_dtxd-AKQYVRe-25" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-13" value="根据现有规则计算出判定等级&lt;br&gt;（SfcLevelDTO_getSfcLevel方法实现）" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="232.5" y="260" width="295" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="okvAMqC_dtxd-AKQYVRe-18" target="okvAMqC_dtxd-AKQYVRe-20" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-18" value="更新/写入关键参数追溯表" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="300" y="350" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="okvAMqC_dtxd-AKQYVRe-20" target="okvAMqC_dtxd-AKQYVRe-22" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-20" value="写入电芯厂品等级表" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="300" y="410" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-22" value="输出等级" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="300" y="480" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-24" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1;rounded=0;exitX=0;exitY=1;exitDx=0;exitDy=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="-2" y="541" as="sourcePoint" />
+            <mxPoint x="828" y="541" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="okvAMqC_dtxd-AKQYVRe-25" value="该类hashcode及equals方法被覆写,若使用相关比较方法或HashMap、HashSet时注意验证）" style="whiteSpace=wrap;html=1;rounded=0;dashed=1;" parent="1" vertex="1">
+          <mxGeometry x="600" y="260" width="190" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="d-R_QnE4AS-WO8N52x_C" name="包膜进站流程图">
+    <mxGraphModel dx="1036" dy="614" grid="1" gridSize="10" guides="0" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="kKv6zNP40KydnlrArSGs-5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="kKv6zNP40KydnlrArSGs-1" target="kKv6zNP40KydnlrArSGs-4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kKv6zNP40KydnlrArSGs-1" value="开始" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="330" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="kKv6zNP40KydnlrArSGs-7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="kKv6zNP40KydnlrArSGs-4" target="kKv6zNP40KydnlrArSGs-6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kKv6zNP40KydnlrArSGs-4" value="通用进站管控&lt;br&gt;(流程管控、MK管控、上料管控、批次拦截、24位长度管控、WIP时间管控)" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="187.5" y="120" width="405" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="kKv6zNP40KydnlrArSGs-9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="kKv6zNP40KydnlrArSGs-6" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kKv6zNP40KydnlrArSGs-6" value="OCV3数据管控" style="whiteSpace=wrap;html=1;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="330" y="200" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="kKv6zNP40KydnlrArSGs-12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="kKv6zNP40KydnlrArSGs-10" target="kKv6zNP40KydnlrArSGs-11" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kKv6zNP40KydnlrArSGs-15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="kKv6zNP40KydnlrArSGs-10" target="kKv6zNP40KydnlrArSGs-14" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kKv6zNP40KydnlrArSGs-10" value="包膜机是否&lt;br&gt;绑定分档方案" style="rhombus;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="330" y="280" width="120" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="kKv6zNP40KydnlrArSGs-11" value="终止" style="whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="540" y="312.5" width="120" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="kKv6zNP40KydnlrArSGs-13" value="否" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="470" y="308" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="kKv6zNP40KydnlrArSGs-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="kKv6zNP40KydnlrArSGs-14" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kKv6zNP40KydnlrArSGs-14" value="预分级" style="whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="330" y="440" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="kKv6zNP40KydnlrArSGs-18" value="客制化需求" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="330" y="520" width="120" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="fQLTp8K-ZjOsNhXXgSXk" name="分选机挑选逻辑图">
+    <mxGraphModel dx="1036" dy="614" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="A6yHT90JefN3Gv4K7hVn-3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="A6yHT90JefN3Gv4K7hVn-1" target="A6yHT90JefN3Gv4K7hVn-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A6yHT90JefN3Gv4K7hVn-1" value="开始" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="320" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="A6yHT90JefN3Gv4K7hVn-5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="A6yHT90JefN3Gv4K7hVn-2" target="A6yHT90JefN3Gv4K7hVn-4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A6yHT90JefN3Gv4K7hVn-2" value="查询分档方案" style="whiteSpace=wrap;html=1;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="320" y="120" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="A6yHT90JefN3Gv4K7hVn-7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="A6yHT90JefN3Gv4K7hVn-4" target="A6yHT90JefN3Gv4K7hVn-6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A6yHT90JefN3Gv4K7hVn-4" value="MARKING拦截" style="whiteSpace=wrap;html=1;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="320" y="200" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="A6yHT90JefN3Gv4K7hVn-9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="A6yHT90JefN3Gv4K7hVn-6" target="A6yHT90JefN3Gv4K7hVn-8" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A6yHT90JefN3Gv4K7hVn-6" value="批次拦截" style="whiteSpace=wrap;html=1;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="320" y="280" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="3ZZVMMi7zk-TkImA64MJ-2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="A6yHT90JefN3Gv4K7hVn-8" target="3ZZVMMi7zk-TkImA64MJ-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A6yHT90JefN3Gv4K7hVn-8" value="已装箱校验" style="whiteSpace=wrap;html=1;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="320" y="360" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="3ZZVMMi7zk-TkImA64MJ-1" value="" style="whiteSpace=wrap;html=1;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="320" y="440" width="120" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

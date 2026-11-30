@@ -1,0 +1,67 @@
+server:
+  host: "0.0.0.0"
+  port: 8087
+
+database:
+  host: "localhost"
+  port: 3306
+  username: "root"
+  password: "123455"
+  database: "mes_db"
+
+model:
+  quality:
+    onnx_path: "src/models/saved_models/quality_predict.onnx"
+    version: "1.0.0"
+  production:
+    onnx_path: "src/models/saved_models/output_predict.onnx"
+    version: "1.0.0"
+
+llm:
+  # 密钥只从环境变量 DEEPSEEK_API_KEY 读取（此文件中的占位不会生效）
+  api_key: ""
+  model: "deepseek-chat"
+  rate_limit: 60
+
+redis:
+  host: "localhost"
+  port: 6379
+  db: 1
+
+# 知识库向量库：优先连 Milvus 服务端（standalone），连不上自动退 Milvus Lite 本地库；
+# 两者都不可用时知识库检索降级为 TF-IDF（上传功能仍可用）。
+# 环境变量覆盖：MILVUS_URI / MILVUS_TOKEN / MILVUS_DIM / MILVUS_DB
+milvus:
+  uri: "http://localhost:19530"
+  token: ""
+  db: "default"
+  collection: "mes_knowledge_chunks"
+  dimension: 512
+  timeout: 5
+  # 无法连接服务端时使用的本地库文件（milvus-lite）
+  lite_path: "data/milvus_lite.db"
+
+feature:
+  sliding_window_size: 60
+  aggregation_interval: 10
+
+# 多 Agent 编排（Supervisor + 5 个业务子智能体）
+# 环境变量覆盖：AGENT_MULTI_AGENT / AGENT_PER_TIMEOUT / AGENT_GLOBAL_TIMEOUT ……
+agent:
+  multi_agent: true            # false → 回退单 Agent 图（逐字节等价旧行为）
+  per_agent_timeout: 30
+  global_timeout: 100          # 与统一口径一致
+  max_delegations: 4
+  checkpoint:
+    enabled: true
+    ttl_days: 7
+    prune_keep_last: 50
+  memory:
+    enabled: true
+    max_chars: 900
+    ttl_days: 7
+  knowledge:
+    image_search: true
+  drawing:
+    enabled: true
+    compare_on_multi_version: true

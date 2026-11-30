@@ -1,0 +1,207 @@
+<mxfile host="Electron" modified="2023-07-14T01:12:00.522Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/21.6.1 Chrome/112.0.5615.204 Electron/24.6.1 Safari/537.36" etag="rtvrTx_ek77IbrZCbCBU" version="21.6.1" type="device">
+  <diagram id="C5RBs43oDa-KdzZeNtuy" name="Page-1">
+    <mxGraphModel dx="1434" dy="844" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-0" />
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-1" parent="WIyWlLk6GJQsqaUBKTNV-0" />
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-2" value="" style="rounded=0;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;endArrow=block;endFill=0;endSize=8;strokeWidth=1;shadow=0;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" source="WIyWlLk6GJQsqaUBKTNV-3" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="220" y="170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-3" value="配料段：1、制作浆料选择对应批次" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;glass=0;strokeWidth=1;shadow=0;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="160" y="80" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-0" value="本文件所指的批次表示PMC下达MO的批次" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fontFamily=Comic Sans MS;fillColor=#fff2cc;strokeColor=#d6b656;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="10" y="10" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-2" value="风险：存在人为选择错误（PMC排产的批次只要未关闭的均会体现在操作界面上）" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="320" y="80" width="290" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-3" value="方案：FDS-ITRJ-0010-配料-涂布浆料批次管控-V1.0-20230713" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="640" y="80" width="400" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-4" value="配料段：2、分散釜/成品罐的转储控制" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;glass=0;strokeWidth=1;shadow=0;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="160" y="170" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-5" value="风险：1、目前还没有对先进先出做控制；2、是否允许罐子浆料因固含/黏度不合格导致插队？" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="320" y="170" width="290" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-6" value="方案：FDS-ITRJ-0010-配料-涂布浆料批次管控-V1.0-20230713" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="640" y="170" width="400" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-7" value="" style="rounded=0;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;endArrow=block;endFill=0;endSize=8;strokeWidth=1;shadow=0;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="219" y="211" as="sourcePoint" />
+            <mxPoint x="219" y="261" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-8" value="涂布段：1、是否允许跨MO批次使用浆料？" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;glass=0;strokeWidth=1;shadow=0;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="159" y="261" width="120" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-9" value="风险：1、浆料本身连续性/因停产/换型号&lt;br&gt;导致存留浆料都会引发跨批" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="319" y="261" width="290" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-10" value="方案：FDS-ITRJ-0010-配料-涂布浆料批次管控-V1.0-20230713" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="639" y="261" width="401" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-11" value="辊压段：1、时间段内的涂布卷先进先出批次控制" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;glass=0;strokeWidth=1;shadow=0;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="159" y="349" width="120" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-13" value="方案：1、系统开放窗口，允许工艺配置可控制时间差内的卷料流转，前置条件：MK卷料除外。" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="320" y="349" width="720" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-14" value="" style="rounded=0;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;endArrow=block;endFill=0;endSize=8;strokeWidth=1;shadow=0;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="218" y="301" as="sourcePoint" />
+            <mxPoint x="218" y="351" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-15" value="模切段：1、时间段内的涂布卷先进先出批次控制" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;glass=0;strokeWidth=1;shadow=0;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="159" y="437" width="120" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-16" value="方案：1、系统开放窗口，允许工艺配置可控制时间差内的卷料流转，前置条件：MK卷料除外。&lt;br&gt;2、模切产出卷料库房有完整的MES先进先出管理，必须遵循卷料入库出库动作，不出库的卷料在卷绕机上无法上料。" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="320" y="437" width="720" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-17" value="" style="rounded=0;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;endArrow=block;endFill=0;endSize=8;strokeWidth=1;shadow=0;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="218" y="389" as="sourcePoint" />
+            <mxPoint x="218" y="439" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-18" value="卷绕段：存在跨批的情况" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;glass=0;strokeWidth=1;shadow=0;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="159" y="540.5" width="120" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-21" value="风险：卷绕是MO下达电芯数量的计量开始，目前系统设计为需要选择对应的MO批次，但是由于极片报废、MK，极片批次料肯定不满足当前MO批次的用量。" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="320" y="520" width="290" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-22" value="方案：1、允许跨批次使用卷料；&lt;br&gt;2、卷绕的MO批次计量使用正极片的实际产出计量。" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="640" y="520" width="401" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-23" value="" style="rounded=0;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;endArrow=block;endFill=0;endSize=8;strokeWidth=1;shadow=0;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="219" y="476" as="sourcePoint" />
+            <mxPoint x="220" y="540" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="220" y="476" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-24" value="盖板刻码：存在跨批的情况" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;glass=0;strokeWidth=1;shadow=0;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="159" y="647.5" width="120" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-25" value="风险：1、现场设备刻码由生产控制，会存在与PMC指定的批次码做到一致。" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="320" y="627" width="290" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-26" value="方案：1、PMC下达MO时指定顶盖码刻码批次（在U9中指定或者下达后在MES中指定都可以）；&lt;br&gt;2、设备在刻码后会上报顶盖条码，如果数量达到实际MO数量则停止刻码，必须切换刻码批次，设备切换MO批次。" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="640" y="627" width="401" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-27" value="" style="rounded=0;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;endArrow=block;endFill=0;endSize=8;strokeWidth=1;shadow=0;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="219" y="583" as="sourcePoint" />
+            <mxPoint x="220" y="647" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="220" y="583" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-28" value="烘烤" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;glass=0;strokeWidth=1;shadow=0;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="159" y="751.5" width="120" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-30" value="系统支持允许/拦截批次，并支持按线体/工序分别设置" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="320" y="750" width="721" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-31" value="" style="rounded=0;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;endArrow=block;endFill=0;endSize=8;strokeWidth=1;shadow=0;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="219" y="688" as="sourcePoint" />
+            <mxPoint x="220" y="752" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="220" y="688" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-32" value="化成库" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;glass=0;strokeWidth=1;shadow=0;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="159" y="905.5" width="120" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-33" value="风险：1、化成/OCV0不合格的返库，或者前段先进先出没有控制好导致库内批次混乱。" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="320" y="885" width="290" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-34" value="方案：1、明确批次管控是否包含返工批次；2、允许库内最多几个批次，超出后在化成正投/复投口做拦截，不允许投放。" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="640" y="885" width="401" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-35" value="" style="rounded=0;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;endArrow=block;endFill=0;endSize=8;strokeWidth=1;shadow=0;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="219" y="862" as="sourcePoint" />
+            <mxPoint x="220" y="910" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="220" y="862" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-36" value="一次注液" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;glass=0;strokeWidth=1;shadow=0;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="159" y="821.5" width="120" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-37" value="系统支持允许/拦截批次，并支持按线体/工序分别设置" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="320" y="820" width="721" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-38" value="" style="rounded=0;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;endArrow=block;endFill=0;endSize=8;strokeWidth=1;shadow=0;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="219" y="791" as="sourcePoint" />
+            <mxPoint x="220" y="830" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="220" y="791" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-39" value="二次注液/密封钉/氦检" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;glass=0;strokeWidth=1;shadow=0;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="159" y="985.5" width="120" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-40" value="系统支持允许/拦截批次，并支持按线体/工序分别设置" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="320" y="986" width="721" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-41" value="" style="rounded=0;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;endArrow=block;endFill=0;endSize=8;strokeWidth=1;shadow=0;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="219" y="946" as="sourcePoint" />
+            <mxPoint x="220" y="985" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="220" y="946" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-42" value="分容库" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;glass=0;strokeWidth=1;shadow=0;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="157" y="1069.5" width="120" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-43" value="风险：1、分容/OCV不合格的返库，或者前段先进先出没有控制好导致库内批次混乱。" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="318" y="1049" width="290" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-44" value="方案：1、明确批次管控是否包含返工批次；2、允许库内最多几个批次，超出后在化成正投/复投口做拦截，不允许投放。" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="638" y="1049" width="401" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-45" value="" style="rounded=0;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;endArrow=block;endFill=0;endSize=8;strokeWidth=1;shadow=0;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="217" y="1026" as="sourcePoint" />
+            <mxPoint x="218" y="1074" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="218" y="1026" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-46" value="" style="rounded=0;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;endArrow=block;endFill=0;endSize=8;strokeWidth=1;shadow=0;labelBackgroundColor=none;edgeStyle=orthogonalEdgeStyle;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="217" y="1110" as="sourcePoint" />
+            <mxPoint x="218" y="1149" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="218" y="1110" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-47" value="包装扫码工位" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;glass=0;strokeWidth=1;shadow=0;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="160" y="1151.5" width="120" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="B5RiGBqflQ-IgJtXqCJD-48" value="系统支持允许/拦截批次，并支持按线体/工序分别设置" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;fontFamily=Comic Sans MS;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="321" y="1152" width="721" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,77 @@
+<mxfile host="Electron" modified="2023-08-26T09:36:12.033Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/21.5.1 Chrome/112.0.5615.204 Electron/24.6.0 Safari/537.36" etag="gMdefVlolGtHAp1zDwUw" version="21.5.1" type="device">
+  <diagram name="第 1 页" id="ONHn-rAdC_yOSDgz7VLo">
+    <mxGraphModel dx="1036" dy="614" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="1BWErZGK0b64OQoM4P1r-9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="1BWErZGK0b64OQoM4P1r-7" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1BWErZGK0b64OQoM4P1r-7" value="开始" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="320" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="1BWErZGK0b64OQoM4P1r-12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="1BWErZGK0b64OQoM4P1r-10" target="1BWErZGK0b64OQoM4P1r-11" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1BWErZGK0b64OQoM4P1r-10" value="设备上的刀具寿命&lt;br&gt;比历史单次寿命大" style="rhombus;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="325" y="208" width="120" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="QB7yvtFBlWJMUB1tJmE6-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="1BWErZGK0b64OQoM4P1r-11" target="1BWErZGK0b64OQoM4P1r-34">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="730" y="368" as="sourcePoint" />
+            <mxPoint x="670" y="605" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1BWErZGK0b64OQoM4P1r-11" value="已使用寿命、总使用寿命增加差值" style="whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="560" y="235.5" width="210" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="1BWErZGK0b64OQoM4P1r-13" value="是（通常情况）" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="440" y="235.5" width="110" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="1BWErZGK0b64OQoM4P1r-38" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" target="1BWErZGK0b64OQoM4P1r-20" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="385" y="318" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1BWErZGK0b64OQoM4P1r-35" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="1BWErZGK0b64OQoM4P1r-20" target="1BWErZGK0b64OQoM4P1r-34" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1BWErZGK0b64OQoM4P1r-20" value="已使用寿命、总使用寿命增加当前寿命" style="whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="270" y="368" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="1BWErZGK0b64OQoM4P1r-24" value="否（磨刀）" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="390" y="318" width="80" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="1BWErZGK0b64OQoM4P1r-33" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="1BWErZGK0b64OQoM4P1r-32" target="1BWErZGK0b64OQoM4P1r-10" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1BWErZGK0b64OQoM4P1r-32" value="解绑设备上的刀具编号" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="320" y="120" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="1BWErZGK0b64OQoM4P1r-42" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="1BWErZGK0b64OQoM4P1r-34" target="1BWErZGK0b64OQoM4P1r-41" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1BWErZGK0b64OQoM4P1r-34" value="设备重新绑定刀具编号" style="whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="270" y="480" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="1BWErZGK0b64OQoM4P1r-44" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="1BWErZGK0b64OQoM4P1r-41" target="1BWErZGK0b64OQoM4P1r-43" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1BWErZGK0b64OQoM4P1r-41" value="校验刀具/工装夹具单次寿命是否低于标准值" style="whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="265" y="560" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="1BWErZGK0b64OQoM4P1r-46" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="1BWErZGK0b64OQoM4P1r-43" target="1BWErZGK0b64OQoM4P1r-45" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1BWErZGK0b64OQoM4P1r-43" value="校验刀具/工装夹具总寿命是否低于标准值" style="whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="270" y="640" width="230" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="1BWErZGK0b64OQoM4P1r-45" value="结束" style="whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="325" y="740" width="120" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

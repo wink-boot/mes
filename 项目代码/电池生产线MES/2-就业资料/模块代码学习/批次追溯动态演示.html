@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>批次追溯图算法 - 动态演示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .control-panel {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .control-panel h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-forward {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-backward {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-reset {
+            background: #6c757d;
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .info-panel {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .info-panel h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .info-panel p {
+            color: #856404;
+            line-height: 1.8;
+        }
+
+        #canvas-container {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            min-height: 600px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            margin: 0 auto;
+            border-radius: 10px;
+        }
+
+        .result-panel {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .result-panel.show {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-panel h4 {
+            color: #155724;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .batch-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .batch-item {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 2px solid #28a745;
+            color: #155724;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .legend {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 3px solid #333;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .explain {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .explain h4 {
+            color: #1976D2;
+            margin-bottom: 15px;
+        }
+
+        .explain ul {
+            margin-left: 20px;
+            color: #424242;
+            line-height: 2;
+        }
+
+        .explain li {
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            background: #fff59d;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 批次追溯图算法 - 动态演示</h1>
+            <p>用图+DFS算法实现电池生产批次的正反向追溯</p>
+        </div>
+
+        <div class="content">
+            <!-- 说明面板 -->
+            <div class="info-panel">
+                <h4>📖 什么是批次追溯？</h4>
+                <p>
+                    <strong>场景：</strong>市场发现某批电池有质量问题，需要快速找到：<br>
+                    <span class="highlight">正向追溯</span>：这批原材料生产出了哪些成品？（召回范围）<br>
+                    <span class="highlight">反向追溯</span>：这个成品用了哪些原材料？（问题根源）
+                </p>
+            </div>
+
+            <!-- 控制面板 -->
+            <div class="control-panel">
+                <h3>🎮 操作面板</h3>
+                <div class="button-group">
+                    <button class="btn-forward" onclick="startForwardTrace()">
+                        ▶️ 正向追溯（原材料→成品）
+                    </button>
+                    <button class="btn-backward" onclick="startBackwardTrace()">
+                        ◀️ 反向追溯（成品→原材料）
+                    </button>
+                    <button class="btn-reset" onclick="resetCanvas()">
+                        🔄 重置
+                    </button>
+                </div>
+            </div>
+
+            <!-- 画布 -->
+            <div id="canvas-container">
+                <canvas id="canvas" width="1200" height="600"></canvas>
+            </div>
+
+            <!-- 图例 -->
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #90CAF9;"></div>
+                    <span>未访问节点</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #FFD54F;"></div>
+                    <span>正在访问</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #81C784;"></div>
+                    <span>已访问</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #FF6B6B;"></div>
+                    <span>起点/终点</span>
+                </div>
+            </div>
+
+            <!-- 结果面板 -->
+            <div class="result-panel" id="result-panel">
+                <h4>📊 追溯结果</h4>
+                <div class="batch-list" id="result-list"></div>
+                <p style="margin-top: 15px; color: #155724;">
+                    <strong>耗时：</strong><span id="cost-time">0</span> 毫秒
+                </p>
+            </div>
+
+            <!-- 算法讲解 -->
+            <div class="explain">
+                <h4>💡 算法原理讲解（小白版）</h4>
+                <ul>
+                    <li><strong>图结构：</strong>每个批次是一个<span class="highlight">节点</span>，批次之间的使用关系是<span
+                            class="highlight">边</span></li>
+                    <li><strong>正向追溯：</strong>从原材料节点开始，沿着箭头方向，用<span class="highlight">DFS深度优先遍历</span>找到所有下游节点</li>
+                    <li><strong>反向追溯：</strong>从成品节点开始，沿着箭头反方向，用<span class="highlight">DFS深度优先遍历</span>找到所有上游节点</li>
+                    <li><strong>为什么快？</strong>数据加载到<span class="highlight">内存</span>，不用反复查数据库，3-5秒就能追溯几百个批次</li>
+                    <li><strong>关键技术：</strong>用<span class="highlight">visited集合</span>防止重复访问，避免死循环</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            MES技术亮点演示项目 | 批次追溯图算法可视化 | 面向小白的教学演示
+        </div>
+    </div>
+
+    <script>
+        // 画布和上下文
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        // 批次数据结构（真实业务场景）
+        const batchGraph = {
+            // 节点数据
+            nodes: {
+                'A001': { name: 'A001', label: '正极粉料', x: 100, y: 100, type: 'material' },
+                'A002': { name: 'A002', label: '负极粉料', x: 100, y: 500, type: 'material' },
+                'B001': { name: 'B001', label: '正极浆料', x: 300, y: 100, type: 'slurry' },
+                'B002': { name: 'B002', label: '负极浆料', x: 300, y: 500, type: 'slurry' },
+                'C001': { name: 'C001', label: '正极片', x: 500, y: 100, type: 'sheet' },
+                'C002': { name: 'C002', label: '负极片', x: 500, y: 500, type: 'sheet' },
+                'D001': { name: 'D001', label: '正极卷料', x: 700, y: 100, type: 'coil' },
+                'D002': { name: 'D002', label: '负极卷料', x: 700, y: 500, type: 'coil' },
+                'J001': { name: 'J001', label: '卷芯', x: 900, y: 300, type: 'core' },
+                'K001': { name: 'K001', label: '电芯', x: 1100, y: 300, type: 'cell' }
+            },
+            // 边数据（关系）
+            edges: [
+                { from: 'A001', to: 'B001' },
+                { from: 'A002', to: 'B002' },
+                { from: 'B001', to: 'C001' },
+                { from: 'B002', to: 'C002' },
+                { from: 'C001', to: 'D001' },
+                { from: 'C002', to: 'D002' },
+                { from: 'D001', to: 'J001' },
+                { from: 'D002', to: 'J001' },
+                { from: 'J001', to: 'K001' }
+            ]
+        };
+
+        // 状态变量
+        let visitedNodes = new Set();
+        let currentNode = null;
+        let traceResult = [];
+        let isAnimating = false;
+
+        // 绘制箭头
+        function drawArrow(fromX, fromY, toX, toY, color = '#999', width = 2) {
+            const headlen = 15;
+            const angle = Math.atan2(toY - fromY, toX - fromX);
+
+            ctx.strokeStyle = color;
+            ctx.lineWidth = width;
+            ctx.beginPath();
+            ctx.moveTo(fromX, fromY);
+            ctx.lineTo(toX, toY);
+            ctx.stroke();
+
+            // 箭头
+            ctx.beginPath();
+            ctx.moveTo(toX, toY);
+            ctx.lineTo(toX - headlen * Math.cos(angle - Math.PI / 6), toY - headlen * Math.sin(angle - Math.PI / 6));
+            ctx.lineTo(toX - headlen * Math.cos(angle + Math.PI / 6), toY - headlen * Math.sin(angle + Math.PI / 6));
+            ctx.closePath();
+            ctx.fillStyle = color;
+            ctx.fill();
+        }
+
+        // 绘制节点
+        function drawNode(node, state = 'normal') {
+            const radius = 50;
+            let fillColor, strokeColor, strokeWidth;
+
+            switch (state) {
+                case 'start':
+                    fillColor = '#FF6B6B';
+                    strokeColor = '#C92A2A';
+                    strokeWidth = 4;
+                    break;
+                case 'visiting':
+                    fillColor = '#FFD54F';
+                    strokeColor = '#F57C00';
+                    strokeWidth = 4;
+                    break;
+                case 'visited':
+                    fillColor = '#81C784';
+                    strokeColor = '#388E3C';
+                    strokeWidth = 3;
+                    break;
+                default:
+                    fillColor = '#90CAF9';
+                    strokeColor = '#1976D2';
+                    strokeWidth = 2;
+            }
+
+            // 绘制圆形
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
+            ctx.fillStyle = fillColor;
+            ctx.fill();
+            ctx.strokeStyle = strokeColor;
+            ctx.lineWidth = strokeWidth;
+            ctx.stroke();
+
+            // 绘制文字
+            ctx.fillStyle = '#333';
+            ctx.font = 'bold 16px Microsoft YaHei';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(node.name, node.x, node.y - 10);
+
+            ctx.font = '14px Microsoft YaHei';
+            ctx.fillStyle = '#666';
+            ctx.fillText(node.label, node.x, node.y + 10);
+        }
+
+        // 绘制整个图
+        function drawGraph() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // 绘制所有边
+            batchGraph.edges.forEach(edge => {
+                const fromNode = batchGraph.nodes[edge.from];
+                const toNode = batchGraph.nodes[edge.to];
+
+                // 计算节点边缘的坐标
+                const angle = Math.atan2(toNode.y - fromNode.y, toNode.x - fromNode.x);
+                const radius = 50;
+                const fromX = fromNode.x + Math.cos(angle) * radius;
+                const fromY = fromNode.y + Math.sin(angle) * radius;
+                const toX = toNode.x - Math.cos(angle) * radius;
+                const toY = toNode.y - Math.sin(angle) * radius;
+
+                drawArrow(fromX, fromY, toX, toY);
+            });
+
+            // 绘制所有节点
+            Object.values(batchGraph.nodes).forEach(node => {
+                let state = 'normal';
+                if (currentNode === node.name) {
+                    state = 'visiting';
+                } else if (visitedNodes.has(node.name)) {
+                    state = 'visited';
+                } else if (node.name === 'B001' && traceResult.length === 0) {
+                    // 起点特殊标记
+                    state = 'normal';
+                }
+                drawNode(node, state);
+            });
+        }
+
+        // DFS正向追溯（动画版）
+        async function dfsForward(nodeName, visited, result) {
+            if (visited.has(nodeName)) return;
+
+            // 标记当前节点
+            currentNode = nodeName;
+            visited.add(nodeName);
+            result.push(nodeName);
+
+            // 更新画布
+            visitedNodes = new Set(visited);
+            drawGraph();
+
+            // 暂停一下，让用户看到动画
+            await sleep(800);
+
+            // 找到所有子节点
+            const children = batchGraph.edges
+                .filter(edge => edge.from === nodeName)
+                .map(edge => edge.to);
+
+            // 递归访问子节点
+            for (const child of children) {
+                await dfsForward(child, visited, result);
+            }
+
+            currentNode = null;
+        }
+
+        // DFS反向追溯（动画版）
+        async function dfsBackward(nodeName, visited, result) {
+            if (visited.has(nodeName)) return;
+
+            currentNode = nodeName;
+            visited.add(nodeName);
+            result.push(nodeName);
+
+            visitedNodes = new Set(visited);
+            drawGraph();
+
+            await sleep(800);
+
+            // 找到所有父节点（反向）
+            const parents = batchGraph.edges
+                .filter(edge => edge.to === nodeName)
+                .map(edge => edge.from);
+
+            for (const parent of parents) {
+                await dfsBackward(parent, visited, result);
+            }
+
+            currentNode = null;
+        }
+
+        // 延时函数
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // 正向追溯
+        async function startForwardTrace() {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            resetCanvas();
+            const startTime = Date.now();
+
+            // 从B001开始正向追溯
+            const visited = new Set();
+            const result = [];
+            traceResult = result;
+
+            await dfsForward('B001', visited, result);
+
+            const costTime = Date.now() - startTime;
+
+            // 显示结果
+            showResult(result, costTime, '正向追溯：原材料 → 成品');
+
+            isAnimating = false;
+        }
+
+        // 反向追溯
+        async function startBackwardTrace() {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            resetCanvas();
+            const startTime = Date.now();
+
+            // 从K001开始反向追溯
+            const visited = new Set();
+            const result = [];
+            traceResult = result;
+
+            await dfsBackward('K001', visited, result);
+
+            const costTime = Date.now() - startTime;
+
+            // 显示结果
+            showResult(result, costTime, '反向追溯：成品 → 原材料');
+
+            isAnimating = false;
+        }
+
+        // 显示结果
+        function showResult(result, costTime, title) {
+            const resultPanel = document.getElementById('result-panel');
+            const resultList = document.getElementById('result-list');
+            const costTimeSpan = document.getElementById('cost-time');
+
+            resultList.innerHTML = result.map(batch => {
+                const node = batchGraph.nodes[batch];
+                return `<div class="batch-item">${batch} (${node.label})</div>`;
+            }).join('');
+
+            costTimeSpan.textContent = costTime;
+
+            resultPanel.querySelector('h4').textContent = `📊 ${title} - 共追溯到 ${result.length} 个批次`;
+            resultPanel.classList.add('show');
+        }
+
+        // 重置画布
+        function resetCanvas() {
+            visitedNodes.clear();
+            currentNode = null;
+            traceResult = [];
+            drawGraph();
+
+            const resultPanel = document.getElementById('result-panel');
+            resultPanel.classList.remove('show');
+        }
+
+        // 初始化
+        window.onload = function () {
+            drawGraph();
+        };
+    </script>
+</body>
+
+</html>

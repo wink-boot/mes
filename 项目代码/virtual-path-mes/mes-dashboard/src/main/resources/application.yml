@@ -1,0 +1,98 @@
+server:
+  port: ${SERVER_PORT:8085}
+  shutdown: graceful
+  error:
+    include-message: never
+  mvc:
+    throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: false
+
+spring:
+  application:
+    name: mes-dashboard
+  # 本地开发自动读取项目根目录 .env（git 已忽略，不入库）；Docker/生产用环境变量注入
+  config:
+    import: optional:file:./.env[.properties],optional:file:../.env[.properties]
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/mes_db?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:123455}
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      database: 0
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: mes-dashboard-consumer
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.mes.dashboard.entity
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+influxdb:
+  # 设备历史遥测时序存储（默认连本机 docker-compose.dev.yml 的 InfluxDB，IDE 直接启动即可用）
+  # 覆盖方式: 设置环境变量 INFLUXDB_URL / INFLUXDB_TOKEN / INFLUXDB_ORG / INFLUXDB_BUCKET
+  # 注意: token 必须显式提供（生产环境严禁使用固定 token）
+  url: ${INFLUXDB_URL:http://localhost:8086}
+  token: ${INFLUXDB_TOKEN:}
+  org: ${INFLUXDB_ORG:mes}
+  bucket: ${INFLUXDB_BUCKET:mes_metrics}
+
+jwt:
+  secret: ${JWT_SECRET:}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+# 生产统计 / OEE 定时聚合（数据源：wo_work_report + qms_quality_record）
+mes:
+  stats:
+    aggregation:
+      enabled: ${MES_STATS_AGGREGATION_ENABLED:true}
+      # 默认每 10 分钟重算「昨日 + 今日」
+      cron: ${MES_STATS_AGGREGATION_CRON:0 */10 * * * ?}
+    # 单件理论生产周期（秒），用于性能率 = 理论节拍 / 实际节拍
+    ideal-cycle-seconds: ${MES_STATS_IDEAL_CYCLE_SECONDS:30}
+
+# MQTT 设备下行指令（看板「启动/停止」发布到 mes/device/{code}/command）
+mqtt:
+  enabled: ${MQTT_ENABLED:true}
+  broker-url: ${MQTT_BROKER_URL:tcp://${MQTT_HOST:localhost}:${MQTT_PORT:1883}}
+  username: ${MQTT_USERNAME:admin}
+  password: ${MQTT_PASSWORD:public}
+  client-id-prefix: ${MQTT_CLIENT_ID_PREFIX:mes-dashboard}
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized

@@ -1,0 +1,562 @@
+<template>
+  <div class="page-wrapper">
+    <div class="page-header">
+      <div class="header-left">
+        <div class="page-title">
+          <el-icon><CircleCheck /></el-icon>
+          <h1>质量管理</h1>
+        </div>
+        <p class="page-desc">质量检验 · 不良品追踪 · 全程追溯</p>
+      </div>
+      <div class="header-right">
+        <el-button class="ai-btn" @click="aiVisible = true">
+          <el-icon><MagicStick /></el-icon>
+          AI 助手
+        </el-button>
+        <el-button class="ai-btn" @click="router.push('/vision-inspect')">
+          <el-icon><Camera /></el-icon>
+          视觉质检
+        </el-button>
+        <el-button type="primary" class="create-btn" @click="handleCreate">
+          <el-icon><Plus /></el-icon>
+          新建质检
+        </el-button>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <el-input v-model="searchForm.sn" placeholder="产品序列号..." clearable class="search-input">
+        <template #prefix><el-icon><Search /></el-icon></template>
+      </el-input>
+      <el-select v-model="searchForm.result" placeholder="结果" clearable class="status-select">
+        <el-option label="合格" value="PASSED" />
+        <el-option label="不合格" value="FAILED" />
+        <el-option label="返工" value="REWORK" />
+      </el-select>
+      <el-button type="primary" @click="loadData">查询</el-button>
+      <el-button @click="handleReset">重置</el-button>
+    </div>
+
+    <div v-if="loading" class="card-grid">
+      <el-skeleton v-for="i in 6" :key="i" animated>
+        <template #template>
+          <el-skeleton-item variant="rect" style="height: 200px; border-radius: var(--radius-lg)" />
+        </template>
+      </el-skeleton>
+    </div>
+
+    <div v-else class="card-grid">
+      <div 
+        v-for="row in tableData" 
+        :key="row.id" 
+        class="quality-card"
+      >
+        <div class="card-header">
+          <span class="sn-text">{{ row.sn }}</span>
+          <span :class="['status-dot', `status-dot--${resultConfig[row.checkResult]?.tag}`]"></span>
+        </div>
+        
+        <div class="card-body">
+          <div class="quality-info">
+            <el-icon class="info-icon"><Document /></el-icon>
+            <div class="info-content">
+              <span class="info-label">工单</span>
+              <span class="info-value">{{ row.workOrderNo }}</span>
+            </div>
+          </div>
+          <div class="quality-info">
+            <el-icon class="info-icon"><Grid /></el-icon>
+            <div class="info-content">
+              <span class="info-label">类型</span>
+              <span class="info-value">{{ row.checkType }}</span>
+            </div>
+          </div>
+          <div class="quality-info">
+            <el-icon class="info-icon"><Clock /></el-icon>
+            <div class="info-content">
+              <span class="info-label">时间</span>
+              <span class="info-value">{{ row.checkTime?.substring(0, 16) || '-' }}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card-footer">
+          <span :class="['status-tag', `status-tag--${resultConfig[row.checkResult]?.tag}`]">
+            {{ resultConfig[row.checkResult]?.text || row.checkResult }}
+          </span>
+          <div class="card-actions" @click.stop>
+            <el-button type="primary" size="small" link @click="handleDetail(row)">追溯</el-button>
+            <el-button v-if="row.checkResult === 'PENDING'" type="success" size="small" link @click="handlePass(row)">合格</el-button>
+            <el-button v-if="row.checkResult === 'PENDING'" type="danger" size="small" link @click="handleFail(row)">不合格</el-button>
+            <el-button v-if="canDelete(row)" type="danger" size="small" link @click="handleDelete(row)">删除</el-button>
+          </div>
+        </div>
+      </div>
+      
+      <div v-if="tableData.length === 0 && !loading" class="empty-state">
+        <el-icon size="48"><CircleCheck /></el-icon>
+        <p>暂无质检数据</p>
+      </div>
+    </div>
+    <div class="pagination-wrapper">
+      <el-pagination
+        v-model:current-page="pagination.page"
+        v-model:page-size="pagination.size"
+        :total="pagination.total"
+        :page-sizes="[12, 24, 48]"
+        layout="total, sizes, prev, pager, next"
+        @size-change="loadData"
+        @current-change="loadData"
+      />
+    </div>
+
+    <el-dialog v-model="createVisible" title="新建质检" width="420px">
+      <el-form :model="createForm" label-width="80px">
+        <el-form-item label="产品SN">
+          <el-input v-model="createForm.sn" placeholder="请输入产品序列号" />
+        </el-form-item>
+        <el-form-item label="检验类型">
+          <el-select v-model="createForm.checkType" placeholder="请选择" style="width: 100%">
+            <el-option label="IPQC" value="IPQC" />
+            <el-option label="FQC" value="FQC" />
+            <el-option label="OQC" value="OQC" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="检验结果">
+          <el-select v-model="createForm.checkResult" placeholder="请选择" style="width: 100%">
+            <el-option label="待检" value="PENDING" />
+            <el-option label="合格" value="PASSED" />
+            <el-option label="不合格" value="FAILED" />
+            <el-option label="返工" value="REWORK" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="缺陷描述">
+          <el-input v-model="createForm.defectDesc" type="textarea" :rows="2" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="createVisible = false">取消</el-button>
+        <el-button type="primary" :loading="createLoading" @click="submitCreate">创建</el-button>
+      </template>
+    </el-dialog>
+
+    <el-dialog v-model="traceVisible" title="质量追溯" width="680px" class="trace-dialog" top="8vh">
+      <div class="trace-summary">
+        <el-descriptions :column="2" border>
+          <el-descriptions-item label="产品SN">{{ traceData.sn || '-' }}</el-descriptions-item>
+          <el-descriptions-item label="工单编号">{{ traceData.workOrderCode || '-' }}</el-descriptions-item>
+          <el-descriptions-item label="质检结果">
+            <span v-if="traceData.qualityResult" :class="['status-tag', `status-tag--${resultConfig[traceData.qualityResult]?.tag}`]">
+              {{ resultConfig[traceData.qualityResult]?.text || traceData.qualityResult }}
+            </span>
+            <span v-else>-</span>
+          </el-descriptions-item>
+          <el-descriptions-item label="质检时间">{{ traceData.qualityTime?.substring(0, 16) || '-' }}</el-descriptions-item>
+        </el-descriptions>
+        <el-divider>生产工序链路（{{ traceSteps.length }}）</el-divider>
+      </div>
+      <div class="timeline-wrap">
+        <el-timeline v-if="traceSteps.length">
+          <el-timeline-item v-for="(step, i) in traceSteps" :key="i" :timestamp="step.createTime?.substring(0, 16) || '-'" placement="top">
+            <div class="step-name">{{ step.processStep || '工序 ' + (i + 1) }}</div>
+            <div class="step-operator">操作员ID：{{ step.operatorId ?? '-' }} 物料批次：{{ step.materialBatchNo || '-' }} 设备ID：{{ step.equipmentId ?? '-' }}</div>
+            <div v-if="step.params.length" class="step-params">
+              <span v-for="p in step.params" :key="p.label" class="param-chip">
+                <span class="param-label">{{ p.label }}</span>
+                <span class="param-value">{{ p.value }}</span>
+              </span>
+            </div>
+          </el-timeline-item>
+        </el-timeline>
+        <el-empty v-else description="暂无追溯数据（该SN未产生工艺链路记录）" :image-size="60" />
+      </div>
+      <template #footer>
+        <el-button @click="traceVisible = false">关闭</el-button>
+      </template>
+    </el-dialog>
+
+    <el-dialog v-model="failVisible" title="质检不通过" width="440px">
+      <el-form label-width="80px">
+        <el-form-item label="产品SN">{{ failTarget?.sn }}</el-form-item>
+        <el-form-item label="不合格原因" required>
+          <el-input v-model="failReason" type="textarea" :rows="3" placeholder="请填写不合格原因（必填）" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="failVisible = false">取消</el-button>
+        <el-button type="danger" :loading="failLoading" @click="submitFail">确定</el-button>
+      </template>
+    </el-dialog>
+
+    <AiAssistant
+      v-if="aiVisible"
+      :visible="true"
+      floating
+      :context="aiContext"
+      :scenarios="aiScenarios"
+      auto-new
+      @close="aiVisible = false"
+    />
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, reactive, onMounted, computed } from 'vue'
+import { useRouter } from 'vue-router'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { getQualityPage, passQuality, failQuality, deleteQualityRecord, createQualityRecord, forwardTrace } from '@/api/services'
+import { CircleCheck, Plus, Search, Document, Grid, Clock, MagicStick, Warning, DataAnalysis, Camera } from '@element-plus/icons-vue'
+import AiAssistant from '@/components/ai/AiAssistant.vue'
+
+const router = useRouter()
+
+/* ===== 页面级 AI 助手（质量管理） ===== */
+const aiVisible = ref(false)
+const aiScenarios = [
+  { icon: DataAnalysis, text: '分析质检不良趋势与缺陷分布' },
+  { icon: Warning, text: '定位高频不合格SN与缺陷原因' },
+  { icon: MagicStick, text: '给出质量改善建议（PDCA）' },
+  { icon: Search, text: '根据当前筛选做质量总结' },
+]
+const aiContext = computed(() => ({
+  page: '质量管理',
+  filters: { sn: searchForm.sn || null, result: searchForm.result || null },
+  summary: `当前页面显示 ${tableData.value.length} 条质检记录（筛选：${searchForm.result || '全部结果'}${searchForm.sn ? '，SN ' + searchForm.sn : ''}）。记录列表：` +
+    tableData.value.map((r: any) => ({
+      sn: r.sn,
+      workOrderNo: r.workOrderNo,
+      checkType: r.checkType,
+      checkResult: r.checkResult,
+      defectType: r.defectType,
+      defectDesc: r.defectDesc,
+      operatorId: r.operatorId,
+      checkTime: r.checkTime,
+    })),
+}))
+
+const loading = ref(false)
+const createLoading = ref(false)
+const failLoading = ref(false)
+const createVisible = ref(false)
+const traceVisible = ref(false)
+const failVisible = ref(false)
+const failTarget = ref<any>(null)
+const failReason = ref('')
+const tableData = ref<any[]>([])
+
+const searchForm = reactive({ sn: '', result: '' })
+const pagination = reactive({ page: 1, size: 12, total: 0 })
+
+const createForm = reactive({ sn: '', checkType: '', checkResult: '', defectDesc: '' })
+
+const traceData = ref<any>({ sn: '', workOrderCode: '', qualityResult: '', qualityTime: '', steps: [] })
+
+const resultConfig: Record<string, { tag: string; text: string }> = {
+  PASSED: { tag: 'success', text: '合格' },
+  FAILED: { tag: 'danger', text: '不合格' },
+  REWORK: { tag: 'warning', text: '返工' },
+  PENDING: { tag: 'info', text: '待检' }
+}
+
+const canDelete = (row: any) => row.checkResult === 'PASSED' || row.checkResult === 'FAILED'
+
+/* ===== 参数快照：JSON -> 友好的「名称: 值」标签 ===== */
+// 与业务信息重复或纯技术字段，不展示
+// 与上方业务信息重复 / 纯技术标识的字段
+const HIDDEN_PARAM_KEYS = new Set([
+  'step', 'materialBatchNo', 'quantity', 'equipmentCode', 'reportTime',
+  'reportId', 'workstationId'
+])
+const PARAM_LABELS: Record<string, string> = {
+  // 报工快照
+  reportQuantity: '报工数量', qualifiedQuantity: '合格数', defectiveQuantity: '不良数',
+  // 工艺参数 — 前段（极片）
+  arealDensity: '涂布面密度', coatingSpeed: '涂布速度',
+  compactionDensity: '压实密度', rollPressure: '辊缝压力',
+  burrHeight: '极片毛刺高度', slitWidth: '分切宽度',
+  checkItems: '检验项目', sampleQty: '抽检数量',
+  // 工艺参数 — 中段（装配）
+  windingTension: '卷绕张力', windingSpeed: '卷绕速度',
+  weldPower: '焊接功率', weldDuration: '焊接时间',
+  moisture: '水分含量', vacuumKPa: '真空度',
+  electrolyteWeight: '注液量', fillTimeSec: '注液时间',
+  // 工艺参数 — 后段（化成/分容）
+  formationCurrent: '化成电流', formationTemp: '化成温度',
+  dischargeCapacity: '放电容量', internalResistance: '交流内阻',
+  testItems: '测试项目', gradeCount: '分档数',
+  // 工艺参数 — 模组/PACK
+  irSpread: '内阻极差', capacitySpread: '容量极差',
+  laserPower: '激光焊接功率', weldPullForce: '焊接拉力',
+  moduleVoltage: '模组电压', 'insulationMΩ': '绝缘电阻',
+  glueWeight: '结构胶用量', torqueNm: '拧紧扭矩',
+  harnessCheck: '线束检测', insulationTest: '绝缘测试',
+  leakRate: '泄漏率', agingTemp: '老化温度',
+  // 兼容旧数据（V19 及以前的 CNC 演示快照，若未执行 V20 仍可读）
+  spindleSpeed: '主轴转速', feedRate: '进给速度', cutDepth: '切削深度',
+  coolantFlow: '冷却液流量', bathTemp: '槽液温度', phValue: 'pH值',
+  durationMin: '处理时长', assemblyPressure: '装配压力', torque: '扭矩',
+  gapLimitMm: '装配间隙上限', cutLengthMm: '下料长度', cutQty: '下料数量',
+  burrLimitMm: '毛刺高度上限', polishMin: '抛光时长',
+  passCount: '通过项数', packingType: '包装方式', cartonQty: '装箱数量'
+}
+const PARAM_UNITS: Record<string, string> = {
+  reportQuantity: ' 件', qualifiedQuantity: ' 件', defectiveQuantity: ' 件',
+  arealDensity: ' mg/cm²', coatingSpeed: ' m/min',
+  compactionDensity: ' g/cm³', rollPressure: ' T',
+  burrHeight: ' mm', slitWidth: ' mm',
+  windingTension: ' N', windingSpeed: ' m/min',
+  weldPower: ' W', weldDuration: ' ms',
+  moisture: ' ppm', vacuumKPa: ' kPa',
+  electrolyteWeight: ' g', fillTimeSec: ' s',
+  formationCurrent: ' C', formationTemp: ' ℃',
+  dischargeCapacity: ' Ah', internalResistance: ' mΩ',
+  irSpread: ' mΩ', capacitySpread: ' %',
+  laserPower: ' W', weldPullForce: ' N',
+  moduleVoltage: ' V', 'insulationMΩ': ' MΩ',
+  glueWeight: ' g', torqueNm: ' N·m',
+  leakRate: ' sccm', agingTemp: ' ℃',
+  sampleQty: ' 件',
+  spindleSpeed: ' RPM', feedRate: ' mm/min', cutDepth: ' mm', coolantFlow: ' L/min',
+  bathTemp: ' ℃', durationMin: ' 分钟', assemblyPressure: ' N', torque: ' Nm',
+  gapLimitMm: ' mm', cutLengthMm: ' mm', burrLimitMm: ' mm', polishMin: ' 分钟',
+  passCount: ' 项', cartonQty: ' 件'
+}
+
+const formatParamValue = (key: string, value: any): string => {
+  if (Array.isArray(value)) return value.join('、')
+  if (value === null || value === undefined || value === '') return '-'
+  return `${value}${PARAM_UNITS[key] || ''}`
+}
+
+const parseParams = (snapshot?: string | null) => {
+  if (!snapshot) return []
+  try {
+    const obj = typeof snapshot === 'string' ? JSON.parse(snapshot) : snapshot
+    if (!obj || typeof obj !== 'object') return []
+    return Object.entries(obj)
+      .filter(([k]) => !HIDDEN_PARAM_KEYS.has(k))
+      .map(([k, v]) => ({ label: PARAM_LABELS[k] || k, value: formatParamValue(k, v) }))
+  } catch {
+    // 非 JSON 的历史数据：原样展示，不中断页面
+    return [{ label: '参数快照', value: String(snapshot) }]
+  }
+}
+
+const traceSteps = computed(() =>
+  (traceData.value.steps || []).map((s: any) => ({ ...s, params: parseParams(s.paramSnapshot) }))
+)
+
+const loadData = async () => {
+  loading.value = true
+  try {
+    const res = await getQualityPage({ current: pagination.page, size: pagination.size, keyword: searchForm.sn, result: searchForm.result })
+    tableData.value = res?.data?.records || []
+    pagination.total = res?.data?.total || 0
+  } catch (error) { console.error('Failed to load:', error) }
+  finally { loading.value = false }
+}
+
+const handleReset = () => { searchForm.sn = ''; searchForm.result = ''; pagination.page = 1; loadData() }
+
+const handleCreate = () => {
+  Object.assign(createForm, { sn: '', checkType: '', checkResult: '', defectDesc: '' })
+  createVisible.value = true
+}
+
+const submitCreate = async () => {
+  if (!createForm.sn) { ElMessage.warning('请输入产品序列号'); return }
+  if (!createForm.checkType) { ElMessage.warning('请选择检验类型'); return }
+  if (!createForm.checkResult) { ElMessage.warning('请选择检验结果'); return }
+  createLoading.value = true
+  try {
+    await createQualityRecord(createForm)
+    ElMessage.success('创建成功')
+    createVisible.value = false
+    loadData()
+  } catch (e: any) { ElMessage.error(e?.message || '创建失败') }
+  finally { createLoading.value = false }
+}
+
+const handleDetail = async (row: any) => {
+  try {
+    const res = await forwardTrace(row.sn)
+    const d = res.data || {}
+    traceData.value = {
+      sn: d.sn || row.sn,
+      workOrderCode: d.workOrderCode || row.workOrderNo || '-',
+      qualityResult: d.qualityResult || row.checkResult || '',
+      qualityTime: d.qualityTime || row.checkTime || '',
+      steps: d.steps || []
+    }
+    traceVisible.value = true
+  } catch { ElMessage.error('加载追溯信息失败') }
+}
+
+const handlePass = async (row: any) => {
+  try { await passQuality(row.id); ElMessage.success('已标记为合格'); loadData() }
+  catch { ElMessage.error('操作失败') }
+}
+
+const handleFail = (row: any) => {
+  failTarget.value = row
+  failReason.value = ''
+  failVisible.value = true
+}
+
+const submitFail = async () => {
+  if (!failReason.value.trim()) { ElMessage.warning('请填写不合格原因'); return }
+  failLoading.value = true
+  try {
+    await failQuality(failTarget.value.id, failReason.value.trim())
+    ElMessage.success('已标记为不合格')
+    failVisible.value = false
+    loadData()
+  } catch (e: any) { ElMessage.error(e?.message || '操作失败') }
+  finally { failLoading.value = false }
+}
+
+const handleDelete = (row: any) => {
+  ElMessageBox.confirm(`确定删除质检记录 "${row.sn}" 吗？`, '删除确认', { type: 'warning' })
+    .then(async () => {
+      try { await deleteQualityRecord(String(row.id)); ElMessage.success('删除成功'); loadData() }
+      catch (e: any) { if (e !== 'cancel') ElMessage.error(e?.message || '删除失败') }
+    }).catch(() => {})
+}
+
+onMounted(() => { loadData() })
+</script>
+
+<style scoped>
+.page-wrapper { background: var(--bg-app); min-height: 100% }
+
+.create-btn { height: 36px; padding: 0 16px; border-radius: var(--radius-md); }
+
+.search-input { width: 200px; }
+.status-select { width: 120px; }
+
+.quality-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.quality-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.sn-text {
+  font-size: 14px;
+  font-weight: 600;
+  font-family: monospace;
+  color: var(--accent);
+}
+
+.status-dot { width: 8px; height: 8px; border-radius: 50%; }
+.status-dot--success { background: var(--success); box-shadow: 0 0 6px var(--success); }
+.status-dot--danger { background: var(--danger); box-shadow: 0 0 6px var(--danger); }
+.status-dot--warning { background: var(--warning); }
+.status-dot--info { background: var(--info); }
+
+.card-body { margin-bottom: 14px; }
+
+.quality-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.info-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-hover);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.info-content { display: flex; flex-direction: column; gap: 2px; }
+.info-label { font-size: 11px; color: var(--text-muted); }
+.info-value { font-size: 13px; color: var(--text-primary); font-weight: 500; }
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+/* ===== 追溯弹窗：整体固定，仅工序链路区域滚动 ===== */
+:global(.trace-dialog) {
+  display: flex;
+  flex-direction: column;
+  max-height: 84vh;
+  margin-bottom: 0;
+}
+
+:global(.trace-dialog .el-dialog__header),
+:global(.trace-dialog .el-dialog__footer) {
+  flex-shrink: 0;
+}
+
+:global(.trace-dialog .el-dialog__body) {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-top: 8px;
+}
+
+.trace-summary { flex-shrink: 0; }
+
+.timeline-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+}
+.step-name { font-weight: 500; color: var(--text-primary); }
+.step-operator { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.step-params { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+.param-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-hover);
+  border: 1px solid var(--border-light);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.param-label { color: var(--text-muted); }
+.param-value { color: var(--text-primary); font-weight: 500; }
+
+html.light .page-title h1 { color: var(--text-primary); }
+html.light .filter-bar { background: var(--bg-card); box-shadow: var(--shadow-sm); }
+html.light .quality-card:hover { box-shadow: var(--shadow-md); }
+html.light .sn-text { color: var(--accent); }
+</style>

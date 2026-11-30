@@ -1,0 +1,90 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: mes-gateway
+  cloud:
+    compatibility-verifier:
+      enabled: false
+    gateway:
+      routes:
+        - id: mes-auth
+          uri: http://mes-auth:8081
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=1
+        - id: mes-workorder
+          uri: http://mes-workorder:8082
+          predicates:
+            - Path=/api/workorder/**
+          filters:
+            - StripPrefix=1
+        - id: mes-process
+          uri: http://mes-process:8083
+          predicates:
+            - Path=/api/process/**
+          filters:
+            - StripPrefix=1
+        - id: mes-quality
+          uri: http://mes-quality:8084
+          predicates:
+            - Path=/api/quality/**
+          filters:
+            - StripPrefix=1
+        - id: mes-dashboard
+          uri: http://mes-dashboard:8085
+          predicates:
+            - Path=/api/dashboard/**
+          filters:
+            - StripPrefix=1
+        - id: mes-alarm
+          uri: http://mes-dashboard:8085
+          predicates:
+            - Path=/api/alarm/**
+          filters:
+            - StripPrefix=1
+        - id: mes-ai
+          uri: http://mes-ai-service:8087
+          predicates:
+            - Path=/api/ai/**
+          filters:
+            - StripPrefix=2
+        - id: mes-ai-kb
+          uri: http://mes-ai-service:8087
+          predicates:
+            - Path=/api/kb/**
+          filters:
+            - StripPrefix=1
+            - RewritePath=/kb/(?<segment>.*), /api/v1/kb/$\{segment}
+        - id: mes-vision
+          uri: http://mes-vision-service:8088
+          predicates:
+            - Path=/api/vision/**
+          filters:
+            - StripPrefix=2
+        - id: mes-dashboard-ws
+          uri: ws://mes-dashboard:8085
+          predicates:
+            - Path=/api/ws/**
+          filters:
+            - StripPrefix=1
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173,https://*.reality-blog.asia,https://virtual-path-mes.reality-blog.asia}
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+
+jwt:
+  secret: ${JWT_SECRET:}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

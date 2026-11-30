@@ -1,0 +1,27 @@
+server:
+  host: "0.0.0.0"
+  port: 8088
+
+vision:
+  # 模型仓库根目录（compose 中挂卷持久化；相对路径以 mes-vision-service/ 为基准）
+  models_dir: "data/models"
+  # PatchCore backbone：wide_resnet50_2（默认，精度高）/ resnet18（更快更小）
+  backbone: "wide_resnet50_2"
+  input_size: [256, 256]
+  # 单张样本/待检图大小上限（MB）
+  max_upload_mb: 8
+  # 训练所需最少正常样本数
+  min_samples: 5
+  # 内存中同时缓存的已训练模型数
+  max_cached_models: 2
+  coreset_sampling_ratio: 0.1
+  num_neighbors: 9
+  train_batch_size: 8
+  # 留出用于阈值标定的正常样本比例（这部分不进记忆库，模拟「没见过的正常图」）
+  val_split_ratio: 0.2
+  # 稳健阈值余量：阈值至少 = 留出样本最大分 × 该系数（略大于 1 才不致误报）
+  threshold_margin: 1.05
+  # 训练/推理时 torch 线程数（避免与其它服务争抢 CPU）
+  torch_num_threads: 4
+
+# 注意：JWT_SECRET / DEEPSEEK_API_KEY 等密钥只从环境变量读取，不要写在此文件

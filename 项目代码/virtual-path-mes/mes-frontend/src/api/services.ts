@@ -1,0 +1,302 @@
+import request from './index'
+
+export function getWorkOrderPage(params: any) {
+  return request({ url: '/workorder/page', method: 'get', params })
+}
+
+export function getWorkOrderDetail(id: string | number) {
+  return request({ url: `/workorder/${id}`, method: 'get' })
+}
+
+export function createWorkOrder(data: any) {
+  return request({ url: '/workorder', method: 'post', data })
+}
+
+export function updateWorkOrder(id: number, data: any) {
+  return request({ url: `/workorder/${id}`, method: 'put', data })
+}
+
+export function issueWorkOrder(id: number) {
+  return request({ url: `/workorder/${id}/issue`, method: 'post' })
+}
+
+export function startWorkOrder(id: number) {
+  return request({ url: `/workorder/${id}/start`, method: 'post' })
+}
+
+export function completeWorkOrder(id: number) {
+  return request({ url: `/workorder/${id}/complete`, method: 'post' })
+}
+
+export function closeWorkOrder(id: number) {
+  return request({ url: `/workorder/${id}/close`, method: 'post' })
+}
+
+export function submitReport(data: any) {
+  return request({ url: '/workorder/report', method: 'post', data })
+}
+
+export function deleteWorkOrder(id: string | number) {
+  return request({ url: `/workorder/${id}`, method: 'delete' })
+}
+
+export function getTemplatePage(params: any) {
+  return request({ url: '/process/template/page', method: 'get', params })
+}
+
+export function getTemplateDetail(id: number) {
+  return request({ url: `/process/template/${id}`, method: 'get' })
+}
+
+export function getTemplateDetailInfo(id: number) {
+  return request({ url: `/process/template/${id}/detail`, method: 'get' })
+}
+
+export function copyTemplate(id: number) {
+  return request({ url: `/process/template/${id}/copy`, method: 'post' })
+}
+
+export function getTemplateParameters(id: number) {
+  return request({ url: `/process/template/${id}/parameters`, method: 'get' })
+}
+
+export function addTemplateParameter(id: number, data: any) {
+  return request({ url: `/process/template/${id}/parameters`, method: 'post', data })
+}
+
+export function updateTemplateParameter(paramId: number, data: any) {
+  return request({ url: `/process/template/parameters/${paramId}`, method: 'put', data })
+}
+
+export function deleteTemplateParameter(paramId: number) {
+  return request({ url: `/process/template/parameters/${paramId}`, method: 'delete' })
+}
+
+export function getTemplateSteps(id: number) {
+  return request({ url: `/process/template/${id}/steps`, method: 'get' })
+}
+
+export function addTemplateStep(id: number, data: any) {
+  return request({ url: `/process/template/${id}/steps`, method: 'post', data })
+}
+
+export function updateTemplateStep(stepId: number, data: any) {
+  return request({ url: `/process/template/steps/${stepId}`, method: 'put', data })
+}
+
+export function deleteTemplateStep(stepId: number) {
+  return request({ url: `/process/template/steps/${stepId}`, method: 'delete' })
+}
+
+export function createTemplate(data: any) {
+  return request({ url: '/process/template', method: 'post', data })
+}
+
+export function updateTemplate(id: number, data: any) {
+  return request({ url: `/process/template/${id}`, method: 'put', data })
+}
+
+export function publishTemplate(id: number) {
+  return request({ url: `/process/template/${id}/publish`, method: 'post' })
+}
+
+export function checkParameters(data: any) {
+  return request({ url: '/process/template/parameter/check', method: 'post', data })
+}
+
+export function deleteTemplate(id: number) {
+  return request({ url: `/process/template/${id}`, method: 'delete' })
+}
+
+export function getQualityPage(params: any) {
+  return request({ url: '/quality/record/page', method: 'get', params })
+}
+
+export function createQualityRecord(data: any) {
+  return request({ url: '/quality/record', method: 'post', data })
+}
+
+export function passQuality(id: number) {
+  return request({ url: `/quality/record/${id}/pass`, method: 'post' })
+}
+
+export function failQuality(id: number, reason: string) {
+  return request({ url: `/quality/record/${id}/fail`, method: 'post', params: { reason } })
+}
+
+export function deleteQualityRecord(id: string | number) {
+  return request({ url: `/quality/record/${id}`, method: 'delete' })
+}
+
+export function forwardTrace(sn: string) {
+  return request({ url: '/quality/trace/forward', method: 'get', params: { sn } })
+}
+
+const AI_BASE_URL = import.meta.env.VITE_AI_SERVICE_URL || '/ai'
+
+export function predictDeviceFault(data: any) {
+  return request({ url: `${AI_BASE_URL}/api/v1/predict/device/fault`, method: 'post', data })
+}
+
+export function predictCapacity(data: any) {
+  return request({ url: `${AI_BASE_URL}/api/v1/analysis/capacity/predict`, method: 'post', data })
+}
+
+export function analyzeSPC(data: any) {
+  return request({ url: `${AI_BASE_URL}/api/v1/analysis/spc/analyze`, method: 'post', data })
+}
+
+export function llmChat(data: any) {
+  return request({ url: `${AI_BASE_URL}/api/v1/llm/chat`, method: 'post', data })
+}
+
+export function optimizeEnergy(data: any) {
+  return request({ url: `${AI_BASE_URL}/api/v1/analysis/energy/optimize`, method: 'post', data })
+}
+
+export function getAlarmDevices() {
+  return request({ url: '/dashboard/alarms', method: 'get' })
+}
+
+export function startDevice(deviceId: number) {
+  return request({ url: `/dashboard/device/${deviceId}/start`, method: 'post' })
+}
+
+export function stopDevice(deviceId: number) {
+  return request({ url: `/dashboard/device/${deviceId}/stop`, method: 'post' })
+}
+
+export function getProductionReport(params: any) {
+  return request({ url: `/dashboard/report/production`, method: 'get', params })
+}
+
+export function getAllAlarms() {
+  return request({ url: '/alarm', method: 'get' })
+}
+
+export function acknowledgeAlarm(alarmId: number, userId: string) {
+  return request({ url: `/alarm/${alarmId}/ack`, method: 'post', params: { userId } })
+}
+
+export function resolveAlarm(alarmId: number, userId: string, remarks: string) {
+  return request({ url: `/alarm/${alarmId}/resolve`, method: 'post', params: { userId, remarks } })
+}
+
+export function deleteAlarm(alarmId: number) {
+  return request({ url: `/alarm/${alarmId}`, method: 'delete' })
+}
+
+// ==================== 库存管理 (Inventory) ====================
+export function getInventoryList(params?: { materialId?: number; warehouse?: string }) {
+  return request({ url: '/dashboard/inventory/list', method: 'get', params })
+}
+
+export function adjustInventory(data: { inventoryId: number; quantity: number; remark?: string }) {
+  return request({ url: '/dashboard/inventory/adjust', method: 'post', data })
+}
+
+export function getInventoryTransactions(params?: { materialId?: number; transactionType?: string }) {
+  return request({ url: '/dashboard/inventory/transaction/list', method: 'get', params })
+}
+
+export function checkStockShortage(params: {
+  bomId?: number
+  productName?: string
+  productModel?: string
+  planQuantity?: number
+}) {
+  return request({ url: '/dashboard/inventory/check', method: 'get', params })
+}
+
+export function rebuildProductionStats(params?: { startDate?: string; endDate?: string }) {
+  return request({ url: '/dashboard/report/rebuild', method: 'post', params })
+}
+
+export function getBomList(params?: any) {
+  return request({ url: '/dashboard/bom/list', method: 'get', params })
+}
+
+export function getBomDetail(id: number) {
+  return request({ url: `/dashboard/bom/${id}`, method: 'get' })
+}
+
+export function createBom(data: any) {
+  return request({ url: '/dashboard/bom', method: 'post', data })
+}
+
+export function updateBom(data: any) {
+  return request({ url: '/dashboard/bom', method: 'put', data })
+}
+
+export function deleteBom(id: number) {
+  return request({ url: `/dashboard/bom/${id}`, method: 'delete' })
+}
+
+export function validateBom(id: number) {
+  return request({ url: `/dashboard/bom/${id}/validate`, method: 'post' })
+}
+
+export function getBomItems(bomId: number) {
+  return request({ url: `/dashboard/bom/${bomId}/item/list`, method: 'get' })
+}
+
+export function createBomItem(bomId: number, data: any) {
+  return request({ url: `/dashboard/bom/${bomId}/item`, method: 'post', data })
+}
+
+export function updateBomItem(bomId: number, data: any) {
+  return request({ url: `/dashboard/bom/${bomId}/item`, method: 'put', data })
+}
+
+export function deleteBomItem(bomId: number, id: number) {
+  return request({ url: `/dashboard/bom/${bomId}/item/${id}`, method: 'delete' })
+}
+
+// ==================== 排产看板 (Planning Board) ====================
+export function getPlanningBoard(windowStart?: string, windowEnd?: string) {
+  return request({ url: '/workorder/planning/board', method: 'get', params: { windowStart, windowEnd } })
+}
+
+export function savePlanningOrder(data: { groups: { equipmentId: number; workOrderIds: number[] }[] }) {
+  return request({ url: '/workorder/planning/save-order', method: 'post', data })
+}
+
+export function movePlanningTask(data: {
+  scheduleId?: string
+  workOrderId: string | number
+  targetWorkstationId: string | number
+  newStart?: string
+  newEnd?: string
+  durationMin?: number
+  force?: boolean
+}) {
+  return request({ url: '/workorder/planning/move', method: 'post', data })
+}
+
+export function unassignPlanningOrder(workOrderId: string | number) {
+  return request({ url: '/workorder/planning/unassign', method: 'post', params: { workOrderId } })
+}
+
+export function autoPlanOrders(data: { windowStart?: string; windowEnd?: string; onlyPending?: boolean }) {
+  return request({ url: '/workorder/planning/auto-plan', method: 'post', data })
+}
+
+export function undoPlanning() {
+  return request({ url: '/workorder/planning/undo', method: 'post' })
+}
+
+export function freezePlanning(data: { workstationId?: string | number; workOrderId?: string | number; scheduleIds?: (string | number)[]; scope?: string }) {
+  return request({ url: '/workorder/planning/freeze', method: 'post', data })
+}
+
+export function unfreezePlanning(data: { workstationId?: string | number; workOrderId?: string | number; scheduleIds?: (string | number)[]; scope?: string }) {
+  return request({ url: '/workorder/planning/unfreeze', method: 'post', data })
+}
+
+export function releasePlanning(workOrderId: string | number) {
+  return request({ url: '/workorder/planning/release', method: 'post', params: { workOrderId } })
+}
+
+export function clearPlanningLogs() {
+  return request({ url: '/workorder/planning/logs', method: 'delete' })
+}
